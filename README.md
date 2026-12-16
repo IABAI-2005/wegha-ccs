@@ -19,6 +19,14 @@ An offline-first, single-page dashboard that turns every output of `BreastCancer
 
 The sidebar **Download notebook** button downloads `assets/wegha_ccs_notebook.ipynb`: the complete notebook (all 29 cells, markdown + code + outputs) with every Python comment removed.
 
+## Team report & presentation
+
+- **Project report (web):** https://iabai-2005.github.io/wegha-ccs/docs/team-report.html
+- **Project report (PDF, 13 pages):** https://iabai-2005.github.io/wegha-ccs/docs/WEGHA_CCS_Team_Report.pdf
+- **Web presentation (13 slides):** https://iabai-2005.github.io/wegha-ccs/docs/presentation.html
+
+The report documents the dataset, EDA, methodology, evaluation, calibration & cost analysis, benchmarking, case 385, the digital product, and the work split across the 9 team members (team leader: Ismail Ahmed). The presentation navigates with arrow keys / space / on-screen buttons, supports `#slide=N`, and works offline.
+
 ## Run locally
 
 No server or internet connection is required — open `index.html` in any modern browser.
@@ -29,12 +37,18 @@ wegha ccs/
 ├── styles.css
 ├── app.js
 ├── data.js                      # every notebook output + final-model parameters
-└── assets/
-    ├── fig_histograms.png
-    ├── fig_confusion_matrices.png
-    ├── fig_pr_calibration.png
-    ├── fig_case_evidence.png
-    └── wegha_ccs_notebook.ipynb # cleaned notebook (comments removed)
+├── assets/
+│   ├── fig_histograms.png
+│   ├── fig_confusion_matrices.png
+│   ├── fig_pr_calibration.png
+│   ├── fig_case_evidence.png
+│   ├── dashboard_ui.png
+│   ├── assessment_ui.png
+│   └── wegha_ccs_notebook.ipynb # cleaned notebook (comments removed)
+└── docs/
+    ├── team-report.html         # team report (print-ready A4)
+    ├── WEGHA_CCS_Team_Report.pdf
+    └── presentation.html        # 13-slide web presentation
 ```
 
 ## Notes

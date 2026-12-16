@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>WEGHA CCS — تقرير المشروع وتوزيع الأدوار</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Tahoma, Arial, sans-serif; color: #16231f; background: #fff; font-size: 9pt; line-height: 1.62; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; background: #fff; padding: 11mm 13mm 15mm; }
+  .sheet:last-child { page-break-after: auto; }
+  .inner { position: relative; height: 100%; }
+  .foot { position: absolute; left: 13mm; right: 13mm; bottom: 6.5mm; display: flex; justify-content: space-between; align-items: center; font-size: 7pt; color: #7d8d89; border-top: .35mm solid #dfe8e4; padding-top: 2mm; }
+  .phead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3.6mm; }
+  .brandmini { display: flex; align-items: center; gap: 2.4mm; }
+  .bm { width: 8mm; height: 8mm; border-radius: 2.2mm; background: #122a25; color: #8ce0c2; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13pt; }
+  .brandmini b { display: block; font-size: 9.5pt; letter-spacing: .3mm; line-height: 1.2; color: #122a25; }
+  .brandmini small { display: block; font-size: 5.8pt; letter-spacing: .45mm; color: #7b8d88; margin-top: .4mm; }
+  .ptag { font-size: 7.4pt; color: #245f50; background: #e8f5ef; border: .3mm solid #bfe0d3; border-radius: 5mm; padding: 1.1mm 3.2mm; white-space: nowrap; }
+  .shead { display: flex; align-items: flex-start; gap: 3mm; margin-bottom: 3.2mm; }
+  .snum { font-size: 11pt; font-weight: 800; color: #fff; background: #1f7a63; border-radius: 2.4mm; padding: 1.1mm 2.6mm; line-height: 1.35; margin-top: .8mm; }
+  .shead h2 { margin: 0; font-size: 16pt; line-height: 1.3; color: #10231f; }
+  .shead .kick { margin: .6mm 0 0; font-size: 8.2pt; color: #647672; }
+  .lead { font-size: 9.6pt; color: #22332f; margin: 0 0 2.6mm; line-height: 1.7; }
+  p { margin: 0 0 2mm; }
+  h3.sec { font-size: 10.5pt; margin: 0 0 1.8mm; color: #12372e; display: flex; align-items: center; gap: 1.8mm; }
+  h3.sec:before { content: ''; width: 1.4mm; height: 4mm; border-radius: 1mm; background: #2c9176; display: inline-block; }
+  .grid { display: grid; gap: 3mm; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .g5 { grid-template-columns: repeat(5, 1fr); }
+  .card { background: #f8fbfa; border: .35mm solid #dbe6e2; border-radius: 3mm; padding: 3mm 3.4mm; }
+  .card h3 { margin: 0 0 1.3mm; font-size: 9.8pt; color: #12372e; }
+  .card p { margin: 0; font-size: 8.3pt; color: #344743; }
+  .card.mint { background: #eff9f5; border-color: #bfe3d5; }
+  .card.orange { background: #fef5ee; border-color: #f3d6c0; }
+  .card.violet { background: #f5f2fd; border-color: #d9d0f3; }
+  .card.yellow { background: #fdf9ec; border-color: #ecdfb2; }
+  .card.dark { background: #0e1516; border-color: #243432; color: #dfe9e5; }
+  .card.dark h3 { color: #8ce0c2; }
+  .card.dark p { color: #b8c7c3; }
+  .stat { background: #f7fbf9; border: .35mm solid #d8e6e1; border-radius: 3mm; padding: 2.6mm 2.4mm; text-align: center; }
+  .stat b { display: block; font-size: 15.5pt; line-height: 1.15; color: #123f33; font-weight: 800; }
+  .stat small { display: block; font-size: 7.2pt; color: #5f736e; margin-top: .6mm; line-height: 1.35; }
+  .stat.mint b { color: #1f7a63; } .stat.orange b { color: #b85c25; } .stat.violet b { color: #5a43b3; } .stat.red b { color: #a8323f; }
+  .stat.dark { background: #0f1718; border-color: #263735; } .stat.dark b { color: #8ce0c2; } .stat.dark small { color: #9fb0ac; }
+  .tw { border: .35mm solid #d7e3df; border-radius: 2.6mm; overflow: hidden; }
+  table.tbl { width: 100%; border-collapse: collapse; }
+  table.tbl th { background: #edf5f2; color: #2f5149; font-size: 7.5pt; font-weight: 700; padding: 1.7mm 2mm; text-align: right; border-bottom: .3mm solid #d2e0db; white-space: nowrap; }
+  table.tbl td { padding: 1.5mm 2mm; border-bottom: .25mm solid #e5edea; font-size: 8pt; vertical-align: middle; color: #22332f; }
+  table.tbl tbody tr:last-child td { border-bottom: 0; }
+  table.tbl .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.tbl .c { text-align: center; }
+  table.tbl.compact th { padding: 1.35mm 1.8mm; font-size: 7.1pt; }
+  table.tbl.compact td { padding: 1.15mm 1.8mm; font-size: 7.6pt; }
+  .hi { background: #e0f3eb; color: #0f6a52 !important; font-weight: 700; }
+  .hi-o { background: #fdeadd; color: #a24d1c !important; font-weight: 700; }
+  .hi-v { background: #eee9fb; color: #523ba8 !important; font-weight: 700; }
+  .hi-y { background: #fbf3d9; color: #7d5e10 !important; font-weight: 700; }
+  tr.rowlead td { background: #eff9f5; }
+  tr.rowlead td:first-child { box-shadow: inset -1mm 0 0 #1f8a6e; }
+  .pill { display: inline-block; font-size: 6.9pt; font-weight: 700; padding: .5mm 2mm; border-radius: 4mm; background: #e6f4ee; color: #1c6d58; white-space: nowrap; line-height: 1.5; }
+  .pill.o { background: #fdeadd; color: #a24d1c; } .pill.v { background: #eee9fb; color: #523ba8; } .pill.y { background: #fbf3d9; color: #7d5e10; }
+  .note { background: #f2f9f6; border-right: .9mm solid #3aa183; border-radius: 2.2mm; padding: 2.3mm 3mm; font-size: 8.2pt; color: #223a34; }
+  .note.o { background: #fef7f1; border-right-color: #df854c; color: #4b3122; }
+  .note.v { background: #f6f3fd; border-right-color: #8d77dd; color: #322a52; }
+  .note.y { background: #fdf9ec; border-right-color: #cfae48; color: #4d411d; }
+  .note b { color: #0f3a2f; }
+  .fig { background: #fff; border: .35mm solid #d9e5e1; border-radius: 2.6mm; padding: 1.8mm; overflow: hidden; }
+  .fig img { display: block; width: 100%; height: auto; border-radius: 1.4mm; }
+  .cap { font-size: 7.1pt; color: #6c7e7a; margin-top: 1.2mm; text-align: center; line-height: 1.45; }
+  .ltr { direction: ltr; unicode-bidi: isolate; }
+  .muted { color: #6a7c78; }
+  ul.clean { margin: 0; padding: 0 4.2mm 0 0; }
+  ul.clean li { margin: 0 0 1.1mm; font-size: 8.4pt; color: #2a3d38; }
+  ul.clean li:last-child { margin-bottom: 0; }
+  ul.tight { margin: 0; padding: 0 3.6mm 0 0; list-style: none; }
+  ul.tight li { position: relative; margin: 0 0 .9mm; font-size: 8pt; color: #2c3f3a; }
+  ul.tight li:before { content: ''; position: absolute; right: -3.2mm; top: 2.1mm; width: 1.3mm; height: 1.3mm; border-radius: 50%; background: #3aa183; }
+  .stack > * + * { margin-top: 2.6mm; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 3mm; }
+  .bar { height: 4.6mm; border-radius: 2.4mm; background: #e8efec; overflow: hidden; display: flex; }
+  .bar span { display: block; height: 100%; }
+  .hb { display: grid; grid-template-columns: 37mm 1fr 11mm; align-items: center; gap: 2mm; margin-bottom: 1.3mm; }
+  .hb .lbl { font-size: 7.6pt; color: #263a35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hb .trk { height: 3.6mm; background: #e9f0ed; border-radius: 2mm; overflow: hidden; }
+  .hb .trk i { display: block; height: 100%; border-radius: 2mm; background: linear-gradient(90deg, #2c9176, #58c9a7); }
+  .hb.hot .trk i { background: linear-gradient(90deg, #c9672f, #ed8954); }
+  .hb .v { font-size: 8pt; font-weight: 700; color: #1c6d58; text-align: left; font-variant-numeric: tabular-nums; }
+  .hb.hot .v { color: #b25a26; }
+
+  .rrole { display: block; font-size: 7pt; color: #2c8a72; letter-spacing: .25mm; font-weight: 700; margin-top: .3mm; }
+  .rc { padding: 3.2mm 3.6mm; }
+  .rc ul.tight li { font-size: 8.5pt; margin-bottom: 1.25mm; line-height: 1.6; }
+  .rc .rdel { font-size: 7.8pt; margin-top: 2.2mm; padding-top: 1.7mm; }
+  .card.dark ul.tight li { color: #e2ece8; }
+  .card.dark .rdel b { color: #8ce0c2; }
+  .rdel { margin-top: 2mm; padding-top: 1.6mm; border-top: .3mm dashed #d2e1dc; font-size: 7.5pt; color: #4a5f5a; line-height: 1.55; }
+  .rdel b { color: #1d5f4f; }
+  .step { display: flex; gap: 2.6mm; align-items: flex-start; }
+  .chip { display: inline-flex; align-items: center; gap: 1.2mm; border-radius: 2mm; padding: .9mm 2mm; font-size: 7.4pt; font-weight: 700; white-space: nowrap; }
+  .toc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5mm 2mm; }
+  .toc span { background: #f8fbfa; border: .3mm solid #dbe6e2; border-radius: 2mm; padding: 1.25mm 2.2mm; font-size: 7.5pt; color: #2a3d38; display: flex; align-items: center; gap: 1.6mm; white-space: nowrap; }
+  .toc b { color: #1f7a63; font-size: 7.2pt; font-variant-numeric: tabular-nums; }
+  .fl { display: grid; grid-template-columns: 1fr 1fr; gap: .5mm 2.4mm; margin-top: 1.6mm; }
+  .fl span { font-size: 6.9pt; color: #2f443f; display: flex; align-items: center; gap: 1.2mm; line-height: 1.5; white-space: nowrap; }
+  .fl span:before { content: ''; width: 1mm; height: 1mm; border-radius: 50%; background: #58c9a7; flex: none; }
+  .cover .inner { display: flex; flex-direction: column; }
+  .cover .cteam { margin-top: auto; }
+  .p9grid { grid-template-columns: 0.94fr 1fr; }
+  .p9 .tbl.compact th { padding: 1mm 1.8mm; }
+  .p9 .tbl.compact td { padding: .72mm 1.8mm; }
+  .p9 .card { padding: 2.6mm 3.2mm; }
+
+  /* ---------- cover ---------- */
+  .cover { background: radial-gradient(120% 85% at 88% 0%, #174237 0%, transparent 55%), radial-gradient(95% 75% at 0% 100%, #3c2a1a 0%, transparent 55%), #080b0c; color: #edf3ef; padding: 13mm; }
+  .cover .foot { color: #93a5a0; border-top-color: #22312e; }
+  .ctop { display: flex; justify-content: space-between; align-items: center; }
+  .cbrand { display: flex; align-items: center; gap: 3mm; }
+  .cbrand .cb { width: 11mm; height: 11mm; border-radius: 3.2mm; background: #e9f5ef; color: #10211d; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 19pt; }
+  .cbrand b { display: block; font-size: 12pt; letter-spacing: .5mm; line-height: 1.15; }
+  .cbrand small { display: block; font-size: 6.4pt; letter-spacing: .8mm; color: #8fa39e; margin-top: .6mm; }
+  .cpill { font-size: 7.6pt; color: #9ce8cf; border: .3mm solid #2b5646; background: #10221c; border-radius: 5mm; padding: 1.4mm 3.6mm; white-space: nowrap; }
+  .chero { margin-top: 13mm; }
+  .clabel { font-size: 8pt; letter-spacing: 1.2mm; color: #ed8954; font-weight: 700; margin-bottom: 2mm; }
+  .chero h1 { margin: 0; font-size: 45pt; line-height: 1.05; letter-spacing: -.4mm; font-weight: 800; color: #f2f8f5; }
+  .chero h1 span { color: #58c9a7; }
+  .csub { font-size: 15pt; color: #cfe0db; margin-top: 2.4mm; font-weight: 600; }
+  .cdesc { font-size: 9.8pt; color: #a9bcb7; margin-top: 4mm; max-width: 160mm; line-height: 1.75; }
+  .cchips { display: flex; gap: 2.4mm; margin-top: 6mm; flex-wrap: wrap; }
+  .cchip { background: #101a19; border: .3mm solid #243b36; border-radius: 3mm; padding: 2.2mm 3.4mm; min-width: 31mm; }
+  .cchip b { display: block; font-size: 13pt; color: #8ce0c2; line-height: 1.2; font-weight: 800; }
+  .cchip.o b { color: #f0a075; } .cchip.v b { color: #c3b3f5; } .cchip.y b { color: #ecd58b; }
+  .cchip small { display: block; font-size: 7pt; color: #93a7a2; margin-top: .5mm; }
+  .cteam { margin-top: 7mm; background: #0e1516; border: .35mm solid #27403a; border-radius: 4mm; padding: 4mm 4.6mm; display: grid; grid-template-columns: 1.02fr 1.35fr; gap: 5mm; }
+  .cteam h4 { margin: 0 0 2mm; font-size: 8pt; letter-spacing: .8mm; color: #7fc9b0; font-weight: 700; }
+  .leaderbox { background: #122620; border: .35mm solid #2f5c4c; border-radius: 3mm; padding: 2.8mm 3.2mm; }
+  .leaderbox .role { font-size: 6.9pt; color: #ed8954; letter-spacing: .8mm; font-weight: 700; }
+  .leaderbox b { display: block; font-size: 15pt; color: #f4faf7; margin: .8mm 0 1mm; line-height: 1.25; }
+  .leaderbox small { display: block; font-size: 7.4pt; color: #9fb5af; line-height: 1.5; }
+  .members { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4mm 4mm; align-content: start; margin-top: 1mm; }
+  .members span { font-size: 9.2pt; color: #d5e2de; display: flex; align-items: center; gap: 2mm; }
+  .members span:before { content: ''; width: 1.5mm; height: 1.5mm; border-radius: 50%; background: #58c9a7; flex: none; }
+  .clinks { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 4.5mm; }
+  .clink { background: #0d1415; border: .3mm solid #223532; border-radius: 3mm; padding: 2.5mm 3.4mm; }
+  .clink small { display: block; font-size: 6.9pt; color: #8fa39e; letter-spacing: .3mm; }
+  .clink b { display: block; font-size: 9.4pt; color: #8ce0c2; margin-top: .5mm; letter-spacing: .1mm; }
+  .cfootline { margin-top: 5mm; display: flex; justify-content: space-between; font-size: 8pt; color: #8ea29d; }
+  .cdisclaimer { margin-top: 2mm; font-size: 7pt; color: #6f827e; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<!-- ======================= PAGE 1 · COVER ======================= -->
+<section class="sheet cover">
+  <div class="inner">
+    <div class="ctop">
+      <div class="cbrand">
+        <div class="cb">W</div>
+        <div><b>WEGHA CCS</b><small>BREAST CANCER INTELLIGENCE</small></div>
+      </div>
+      <span class="cpill">PROJECT REPORT · 2026</span>
+    </div>
+
+    <div class="chero">
+      <div class="clabel">PROJECT REPORT &amp; TEAM WORK DISTRIBUTION</div>
+      <h1>WEGHA <span>CCS</span></h1>
+      <div class="csub" dir="ltr">Breast Cancer Naive Bayes Workspace</div>
+      <p class="cdesc">تقرير شامل يشرح مشروع WEGHA CCS الذي يحوّل كل مخرجات notebook تصنيف سرطان الثدي بخوارزمية Naive Bayes إلى مساحة عمل ويب تفاعلية تعمل بدون إنترنت — البيانات، المنهجية، النتائج، المنتج الرقمي، وتوزيع المهام على أعضاء الفريق التسعة بقيادة إسماعيل أحمد.</p>
+      <div class="cchips">
+        <div class="cchip"><b>569</b><small>عينة · 30 خاصية</small></div>
+        <div class="cchip o"><b>96.0%</b><small>أفضل Precision</small></div>
+        <div class="cchip v"><b>93.1%</b><small>أفضل F1-Score</small></div>
+        <div class="cchip y"><b>0.9867</b><small>أفضل ROC-AUC</small></div>
+        <div class="cchip"><b>0.564</b><small>P(malignant) · حالة 385</small></div>
+      </div>
+    </div>
+
+    <div class="cteam">
+      <div>
+        <h4>قائد الفريق</h4>
+        <div class="leaderbox">
+          <div class="role">TEAM LEADER</div>
+          <b>إسماعيل أحمد</b>
+          <small>قيادة المشروع · تخطيط المهام · مراجعة الجودة · التكامل والنشر النهائي</small>
+        </div>
+      </div>
+      <div>
+        <h4>أعضاء الفريق · 8 أعضاء</h4>
+        <div class="members">
+          <span>عمر طه</span>
+          <span>محمد خفاجي</span>
+          <span>محمد السيد</span>
+          <span>محمد الجاويش</span>
+          <span>محمد وجدي</span>
+          <span>محمد أحمد</span>
+          <span>فارس أحمد</span>
+          <span>عمر الفقي</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="clinks">
+      <div class="clink"><small>LIVE DEMO · GITHUB PAGES</small><b class="ltr">iabai-2005.github.io/wegha-ccs</b></div>
+      <div class="clink"><small>SOURCE CODE · GITHUB REPOSITORY</small><b class="ltr">github.com/IABAI-2005/wegha-ccs</b></div>
+    </div>
+
+    <div class="cfootline"><span>فريق WEGHA CCS · 9 أعضاء</span><span>ديسمبر 2026 · الإصدار 1.0</span></div>
+    <p class="cdisclaimer">تقرير أكاديمي / تعليمي — المشروع ليس أداة طبية معتمدة ولا يُستخدم لاتخاذ قرارات علاجية.</p>
+  </div>
+  <div class="foot"><span>WEGHA CCS · تقرير المشروع وتوزيع الأدوار</span><span>الغلاف</span></div>
+</section>
+
+<!-- ======================= PAGE 2 · EXEC SUMMARY ======================= -->
+<section class="sheet">
+  <div class="inner">
+    <div class="phead">
+      <div class="brandmini"><span class="bm">W</span><span><b>WEGHA CCS</b><small>BREAST CANCER NB WORKSPACE</small></span></div>
+      <span class="ptag">تقرير المشروع · 2026</span>
+    </div>
+    <div class="shead"><span class="snum">01</span><div><h2>الملخص التنفيذي والهدف</h2><p class="kick">لماذا بُني المشروع؟ وماذا يقدّم للفريق والمستخدم النهائي؟</p></div></div>
+
+    <p class="lead">يُحوّل مشروع <b>WEGHA CCS</b> دفتر <span class="ltr">BreastCancer_NaiveBayes.ipynb</span> من سلسلة خلايا وأرقام إلى <b>مساحة عمل ويب تفاعلية</b> تعمل بالكامل داخل المتصفح وبدون إنترنت: كل مخرج من مخرجات النوتبوك — البيانات، الخصائص، نتائج التقييم المتقاطع، المعايرة، تحليل التكلفة، المقارنة، والنموذج النهائي — له صفحة واضحة ومترابطة، وكل رقم مشتق موثّق ومطابق للأصل.</p>
+
+    <div class="grid g4" style="margin: 3mm 0">
+      <div class="stat mint"><b>96.0%</b><small>أفضل Precision<br>NB + power · recall ≥ 0.90</small></div>
+      <div class="stat orange"><b>95.1%</b><small>أفضل Recall<br>NB · recall ≥ 0.95</small></div>
+      <div class="stat violet"><b>93.1%</b><small>أفضل F1-Score<br>NB + power · threshold 0.5</small></div>
+      <div class="stat"><b>0.9867</b><small>أفضل ROC-AUC<br>NB · متوسط 10 تكرارات</small></div>
+    </div>
+
+    <div class="grid g2" style="margin-bottom: 3mm">
+      <div class="card orange">
+        <h3>المشكلة</h3>
+        <p>الفئات غير متوازنة: <b>212 حالة خبيثة (37.3%)</b> مقابل <b>357 حالة حميدة (62.7%)</b>. تفويت حالة خبيثة (False Negative) أخطر بكثير من إنذار كاذب (False Positive)، ولذلك لا يكفي قياس Accuracy وحده. كما أن احتمالات Naive Bayes الخام تتكدّس قرب 0 و1، ما يجعل عتبة 0.5 وحدها غير كافية.</p>
+      </div>
+      <div class="card mint">
+        <h3>الهدف</h3>
+        <p>بناء نموذج <b>Gaussian Naive Bayes من الصفر</b> (مع وبدون PowerTransformer) يحقق أعلى Precision و Recall ممكنين للفئة الخبيثة في الوقت نفسه، تقييمه ببروتوكول متقاطع صادق، ومعايرته وتفسيره، ثم تقديمه في <b>منتج ويب تفاعلي</b> يمكن لأي شخص تشغيله وفحصه.</p>
+      </div>
+    </div>
+
+    <h3 class="sec">ماذا يقدّم المشروع؟</h3>
+    <div class="grid g2">
+      <div class="card">
+        <h3>١ · دفتر موثّق ونسخة نضيفة</h3>
+        <p>النوتبوك الكاملة: 29 خلية (14 كود + 15 شرح). زر في الواجهة ينزّل نسخة <span class="ltr">.ipynb</span> كاملة مقسّمة خلايا مع <b>إزالة كل الكومنتات</b> من الكود مع التأكد من تطابق الـ tokens وسلامة الترجمة.</p>
+      </div>
+      <div class="card">
+        <h3>٢ · تقييم صادق بلا تسريب</h3>
+        <p>10 تكرارات × 5-fold StratifiedKFold، واختيار العتبة يتم من OOF log-odds داخل التدريب فقط. 8 تكوينات (NB / NB + power × 4 قواعد قرار) بمتوسط ± انحراف معياري لـ Precision و Recall و F1.</p>
+      </div>
+      <div class="card">
+        <h3>٣ · نموذج قابل للتفسير</h3>
+        <p>لكل حالة تُحسب مساهمة كل خاصية في <span class="ltr">log-odds</span>. الحالة 385 (الأقرب لحد القرار) تُشرح بأعلى 10 مساهمات، وتُعاد تشغيلها حيًّا في المتصفح بنفس معاملات النموذج النهائي.</p>
+      </div>
+      <div class="card">
+        <h3>٤ · قرار حسب تكلفة الخطأ</h3>
+        <p>عتبة بايز <span class="ltr">1 / (1 + r)</span> مع جدول تكلفة <span class="ltr">r = 1, 3, 5, 10</span>، ومعايرة Platt لتحويل log-odds إلى احتمالات تُستخدم في Brier score وقرار التكلفة.</p>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top: 3mm"><b>باختصار:</b> المشروع يجمع بين <b>علم البيانات</b> (نموذج، تقييم، معايرة، تفسير) و<b>هندسة البرمجيات</b> (واجهة تفاعلية، تصدير، نشر على GitHub Pages)، والنتيجة النهائية منشورة على <span class="ltr">iabai-2005.github.io/wegha-ccs</span> ويعمل الموقع نفسه بدون إنترنت عند فتح <span class="ltr">index.html</span> محليًا.</div>
+    <h3 class="sec" style="margin-top: 3.6mm">محتويات التقرير</h3>
+    <div class="toc">
+      <span><b>01</b> الغلاف</span>
+      <span><b>02</b> الملخص التنفيذي والهدف</span>
+      <span><b>03</b> البيانات</span>
+      <span><b>04</b> التحليل الاستكشافي وهندسة الخصائص</span>
+      <span><b>05</b> المنهجية · خط الأنابيب</span>
+      <span><b>06</b> نتائج التقييم المتقاطع</span>
+      <span><b>07</b> المعايرة والقرار حسب التكلفة</span>
+      <span><b>08</b> المقارنة والنموذج النهائي</span>
+      <span><b>09</b> المنتج الرقمي · الواجهة</span>
+      <span><b>10</b> الفريق وتوزيع الأدوار</span>
+      <span><b>11</b> بطاقات الأدوار (1 من 2)</span>
+      <span><b>12</b> بطاقات الأدوار (2 من 2)</span>
+      <span><b>13</b> الخطة ومعايير القبول</span>
+    </div>
+  </div>
+  <div class="foot"><span>WEGHA CCS · تقرير المشروع وتوزيع الأدوار</span><span>صفحة 2 من 13</span></div>
+</section>
+
+<!-- ======================= PAGE 3 · DATASET ======================= -->
+<section class="sheet">
+  <div class="inner">
+    <div class="phead">
+      <div class="brandmini"><span class="bm">W</span><span><b>WEGHA CCS</b><small>BREAST CANCER NB WORKSPACE</small></span></div>
+      <span class="ptag">تقرير المشروع · 2026</span>
+    </div>
+    <div class="shead"><span class="snum">02</span><div><h2>البيانات</h2><p class="kick">Breast Cancer Wisconsin (Diagnostic) · 569 عينة × 30 خاصية · notebook §2–§3</p></div></div>
+
+    <div class="grid g3" style="grid-template-columns: repeat(6, 1fr); gap: 2.2mm; margin-bottom: 3mm">
+      <div class="stat"><b>569</b><small>عينة (صفوف)</small></div>
+      <div class="stat"><b>30</b><small>خاصية (أعمدة)</small></div>
+      <div class="stat mint"><b>357</b><small>حميد · 62.7%</small></div>
+      <div class="stat red"><b>212</b><small>خبيث · 37.3%</small></div>
+      <div class="stat"><b>0</b><small>خلايا ناقصة</small></div>
+      <div class="stat"><b>0</b><small>صفوف مكررة</small></div>
+    </div>
+
+    <div class="grid g2" style="grid-template-columns: 1.18fr 1fr; margin-bottom: 3mm">
+      <div class="card">
+        <h3>وصف البيانات</h3>
+        <p>مجموعة <b>Breast Cancer Wisconsin (Diagnostic)</b> المتاحة عبر <span class="ltr">data.csv</span> أو <span class="ltr">sklearn.datasets.load_breast_cancer</span>. الفئة الموجبة هي <b>malignant = 1</b> والسالبة <b>benign = 0</b>. الخصائص الـ 30 تُستخرج من صور خلايا الأورام وتُقسَّم إلى ثلاث مجموعات متساوية (10 لكل منها):</p>
+        <div class="grid g3" style="margin-top: 2.2mm; gap: 2mm">
+          <div class="card mint" style="padding: 2.2mm 2.4mm"><h3 style="font-size: 8.6pt">Mean · 10</h3><p style="font-size: 7.3pt">متوسط القيم: <span class="ltr">mean radius</span> … <span class="ltr">mean fractal dimension</span></p></div>
+          <div class="card violet" style="padding: 2.2mm 2.4mm"><h3 style="font-size: 8.6pt">Error · 10</h3><p style="font-size: 7.3pt">الخطأ المعياري: <span class="ltr">radius error</span> … <span class="ltr">fractal dimension error</span></p></div>
+          <div class="card orange" style="padding: 2.2mm 2.4mm"><h3 style="font-size: 8.6pt">Worst · 10</h3><p style="font-size: 7.3pt">أسوأ/أكبر قيمة: <span class="ltr">worst radius</span> … <span class="ltr">worst fractal dimension</span></p></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>توزيع الفئات</h3>
+        <div class="bar" style="margin: 2mm 0 2mm"><span style="width: 62.74%; background: linear-gradient(90deg, #2c9176, #58c9a7)"></span><span style="width: 37.26%; background: linear-gradient(90deg, #d96a76, #b23a48)"></span></div>
+        <div class="row" style="font-size: 7.8pt"><span><b style="color:#1f7a63">■</b> Benign · 357 · 62.7%</span><span><b style="color:#b23a48">■</b> Malignant · 212 · 37.3%</span></div>
+        <div class="note" style="margin-top: 2.6mm; font-size: 7.9pt"><b>أثر عدم التوازن:</b> نموذج يتنبأ دائمًا بـ «حميد» يحقق دقة 62.7% دون أي فائدة. لذلك يدور التقييم حول Precision و Recall و F1، وتُفضَّل قواعد ترفع Recall للخبيث مع ضبط Precision.</div>
+        <p style="font-size: 7.6pt; color: #5b6e69; margin-top: 2mm">فحص الجودة في النوتبوك (§3): <span class="ltr">569 × 30</span> · <span class="ltr">missing = 0</span> · <span class="ltr">duplicates = 0</span> — لا حاجة لمعالجة قيم ناقصة أو إزالة تكرارات.</p>
+      </div>
+    </div>
+
+    <h3 class="sec">عيّنة من الإحصاءات الوصفية <span class="muted" style="font-weight: 400; font-size: 7.6pt">— من مخرج <span class="ltr">X.describe().T.round(3)</span> في النوتبوك</span></h3>
+    <div class="tw">
+      <table class="tbl compact">
+        <thead><tr><th>الخاصية (Feature)</th><th class="c">Count</th><th class="c">Mean</th><th class="c">Std</th><th class="c">Min</th><th class="c">50%</th><th class="c">Max</th><th>المجموعة</th></tr></thead>
+        <tbody>
+          <tr><td class="ltr" style="font-weight:600">mean radius</td><td class="c num">569</td><td class="c num">14.127</td><td class="c num">3.524</td><td class="c num">6.981</td><td class="c num">13.370</td><td class="c num">28.110</td><td>Mean</td></tr>
+          <tr><td class="ltr" style="font-weight:600">mean texture</td><td class="c num">569</td><td class="c num">19.290</td><td class="c num">4.301</td><td class="c num">9.710</td><td class="c num">18.840</td><td class="c num">39.280</td><td>Mean</td></tr>
+          <tr><td class="ltr" style="font-weight:600">mean perimeter</td><td class="c num">569</td><td class="c num">91.969</td><td class="c num">24.299</td><td class="c num">43.790</td><td class="c num">86.240</td><td class="c num">188.500</td><td>Mean</td></tr>
+          <tr><td class="ltr" style="font-weight:600">mean area</td><td class="c num">569</td><td class="c num">654.889</td><td class="c num">351.914</td><td class="c num">143.500</td><td class="c num">551.100</td><td class="c num">2501.000</td><td>Mean</td></tr>
+          <tr><td class="ltr" style="font-weight:600">mean smoothness</td><td class="c num">569</td><td class="c num">0.096</td><td class="c num">0.014</td><td class="c num">0.053</td><td class="c num">0.096</td><td class="c num">0.163</td><td>Mean</td></tr>
+          <tr><td class="ltr" style="font-weight:600">worst radius</td><td class="c num">569</td><td class="c num">16.269</td><td class="c num">4.833</td><td class="c num">7.930</td><td class="c num">14.970</td><td class="c num">36.040</td><td>Worst</td></tr>
+          <tr><td class="ltr" style="font-weight:600">worst area</td><td class="c num">569</td><td class="c num">880.583</td><td class="c num">569.357</td><td class="c num">185.200</td><td class="c num">686.500</td><td class="c num">4254.000</td><td>Worst</td></tr>
+          <tr><td class="ltr" style="font-weight:600">worst concave points</td><td class="c num">569</td><td class="c num">0.115</td><td class="c num">0.066</td><td class="c num">0.000</td><td class="c num">0.100</td><td class="c num">0.291</td><td>Worst</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cap" style="text-align: right; margin-top: 1.6mm">الجدول الكامل (30 خاصية × 8 إحصاءات) معروض في صفحة Dataset داخل الواجهة مع بحث وفلترة وتصدير CSV — وتمثل الصفوف أعلاه عيّنة من 8 خصائص لأغراض العرض في التقرير.</p>
+
+    <h3 class="sec" style="margin-top: 3.6mm">الخصائص الثلاثون · ثلاث مجموعات × 10 خصائص</h3>
+    <div class="grid g3" style="gap: 2.4mm">
+      <div class="card mint" style="padding: 2.6mm 3mm">
+        <h3 style="font-size: 8.8pt; margin-bottom: 0">Mean · المتوسط (10)</h3>
+        <div class="fl ltr">
+          <span>mean radius</span><span>mean texture</span><span>mean perimeter</span><span>mean area</span><span>mean smoothness</span><span>mean compactness</span><span>mean concavity</span><span>mean concave points</span><span>mean symmetry</span><span>mean fractal dimension</span>
+        </div>
+      </div>
+      <div class="card violet" style="padding: 2.6mm 3mm">
+        <h3 style="font-size: 8.8pt; margin-bottom: 0">Error · الخطأ المعياري (10)</h3>
+        <div class="fl ltr">
+          <span>radius error</span><span>texture error</span><span>perimeter error</span><span>area error</span><span>smoothness error</span><span>compactness error</span><span>concavity error</span><span>concave points error</span><span>symmetry error</span><span>fractal dimension error</span>
+        </div>
+      </div>
+      <div class="card orange" style="padding: 2.6mm 3mm">
+        <h3 style="font-size: 8.8pt; margin-bottom: 0">Worst · أسوأ/أكبر قيمة (10)</h3>
+        <div class="fl ltr">
+          <span>worst radius</span><span>worst texture</span><span>worst perimeter</span><span>worst area</span><span>worst smoothness</span><span>worst compactness</span><span>worst concavity</span><span>worst concave points</span><span>worst symmetry</span><span>worst fractal dimension</span>
+        </div>
+      </div>
+    </div>
+    <p class="cap" style="text-align: right; margin-top: 1.6mm">القيم في النوتبوك مُعبَّأة بمقياس فعلي (مثل: radius بوحدة الطول · area بالمساحة · والباقي نسب وأبعاد فراكتالية). كل الخصائص الـ 30 متضمنة في جدول الإحصاءات الوصفية وفي محاكي النموذج الحي بصفحة Assessment.</p>
+  </div>
+  <div class="foot"><span>WEGHA CCS · تقرير المشروع وتوزيع الأدوار</span><span>صفحة 3 من 13</span></div>
+</section>
+
+<!-- ======================= PAGE 4 · EDA ======================= -->
+<section class="sheet">
+  <div class="inner">
+    <div class="phead">
+      <div class="brandmini"><span class="bm">W</span><span><b>WEGHA CCS</b><small>BREAST CANCER NB WORKSPACE</small></span></div>
+      <span class="ptag">تقرير المشروع · 2026</span>
+    </div>
+    <div class="shead"><span class="snum">03</span><div><h2>التحليل الاستكشافي وهندسة الخصائص</h2><p class="kick">قوة الفصل الأحادي (Cohen's d) وفحص الطبيعية (RMSD) قبل وبعد PowerTransformer · notebook §4–§5</p></div></div>
+
+    <div class="grid g2" style="grid-template-columns: 1fr 1.06fr; margin-bottom: 3mm">
+      <div class="card">
+        <h3>Normality check · Mean RMSD</h3>
+        <div class="grid g3" style="gap: 2mm; margin: 2mm 0 2.6mm">
+          <div class="stat"><b>0.0478</b><small>RAW · قبل التحويل</small></div>
+          <div class="stat mint"><b>0.0229</b><small>POWER · بعد التحويل</small></div>
+          <div class="stat violet"><b>−52.1%</b><small>انخفاض في RMSD</small></div>
+        </div>
+        <div class="tw">
+          <table class="tbl compact">
+            <thead><tr><th>الخاصية (Top 6)</th><th class="c">Raw</th><th class="c">Power</th><th class="c">التغيير</th></tr></thead>
+            <tbody>
+              <tr><td class="ltr">worst concave points</td><td class="c num">0.0135</td><td class="c num">0.0213</td><td class="c num hi-o"><span dir="ltr">↑ 57.8%</span></td></tr>
+              <tr><td class="ltr">worst perimeter</td><td class="c num">0.0229</td><td class="c num">0.0267</td><td class="c num hi-o"><span dir="ltr">↑ 16.6%</span></td></tr>
+              <tr><td class="ltr">mean concave points</td><td class="c num">0.0447</td><td class="c num">0.0275</td><td class="c num hi"><span dir="ltr">↓ 38.5%</span></td></tr>
+              <tr><td class="ltr">worst radius</td><td class="c num">0.0201</td><td class="c num">0.0319</td><td class="c num hi-o"><span dir="ltr">↑ 58.7%</span></td></tr>
+              <tr><td class="ltr">mean perimeter</td><td class="c num">0.0175</td><td class="c num">0.0306</td><td class="c num hi-o"><span dir="ltr">↑ 74.9%</span></td></tr>
+              <tr><td class="ltr">mean radius</td><td class="c num">0.0178</td><td class="c num">0.0330</td><td class="c num hi-o"><span dir="ltr">↑ 85.4%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size: 7.8pt; color: #435853; margin: 2.2mm 0 0"><b>كيف يُقرأ المؤشر؟</b> RMSD يقيس الفرق بين التوزيع التراكمي الفعلي والتوزيع الطبيعي؛ الأقل أفضل. على مستوى الـ 30 خاصية ينخفض المتوسط من <b>0.0478</b> إلى <b>0.0229</b> بفعل التحويل الأُسّي (Yeo-Johnson)، وهو تحسين إجمالي كبير رغم أن 5 من الخصائص الست أعلاه تزداد RMSD منفردة. داخل النموذج يُلائَم المحوّل على بيانات التدريب فقط.</p>
+      </div>
+
+      <div class="card">
+        <h3>Univariate separation · Cohen's d <span class="muted" style="font-weight: 500; font-size: 7.6pt">(Top 10)</span></h3>
+        <p style="font-size: 7.8pt; color: #5b6e69; margin-bottom: 2.2mm">قيمة موجبة = الخاصية أعلى في الأورام الخبيثة · d = فرق المتوسطين ÷ الانحراف المعياري المشترك</p>
+        <div class="hb" dir="ltr" style="grid-template-columns: 4mm 38mm 1fr 9mm"><span class="v muted" style="font-weight:500">#</span><span class="lbl muted">Feature</span><span class="lbl muted" style="font-size:7pt">Cohen's d</span><span class="v">d</span></div>
+        <div class="hb hot" dir="ltr" style="grid-template-columns: 4mm 38mm 1fr 9mm"><span class="v muted" style="font-weight:500">1</span><span class="lbl">worst concave points</span><span class="trk"><i style="width:100%"></i></span><span class="v">2.60</span></div>
+        <div class="hb hot" dir="ltr" style="grid-template-columns: 4mm 38mm 1fr 9mm"><span class="v muted" style="font-weight:500">2</span><span class="lbl">worst perimeter</span><span class="trk"><i style="width:91.2%"></i></span><span class="v">2.37</span></div>
+        <div class="hb hot" dir="ltr" style="grid-template-columns: 4mm 38mm 1fr 9mm"><span class="v muted" style="font-weight:500">3</span><span class="lbl">mean concave points</span><span class="trk"><i style="width:89.6%"></i></span><span class="v">2.33</span></div>
+        <div class="hb" dir="ltr" style="grid-template-columns: 4mm 38mm 1fr 9mm"><span class="v muted" style="font-weight:500">4</span><span class="lbl">worst radius</span><span class="trk"><i style="width:89.2%"></i></span><span class="v">2.32</span></div>
+        <div class="hb" dir="ltr" style="grid-template-columns: 4mm 38mm 1fr 9mm"><span class="v muted" style="font-weight:500">5</span><span class="lbl">mean perimeter</span><span class="trk"><i style="width:81.5%"></i></span><span class="v">2.12</span></div>
+        <div class="hb" dir="ltr" style="grid-template-columns: 4mm 38mm 1fr 9mm"><span class="v muted" style="font-weight:500">6</span><span class="lbl">mean radius</span><span class="trk"><i style="width:78.8%"></i></span><span class="v">2.05</span></div>
+        <div class="hb" dir="ltr" style="grid-template-columns: 4mm 38mm 1fr 9mm"><span class="v muted" style="font-weight:500">7</span><span class="lbl">worst area</span><span class="trk"><i style="width:75.8%"></i></span><span class="v">1.97</span></div>
+        <div class="hb" dir="ltr" style="grid-template-columns: 4mm 38mm 1fr 9mm"><span class="v muted" style="font-weight:500">8</span><span class="lbl">mean concavity</span><span class="trk"><i style="width:71.9%"></i></span><span class="v">1.87</span></div>
+        <div class="hb" dir="ltr" style="grid-template-columns: 4mm 38mm 1fr 9mm"><span class="v muted" style="font-weight:500">9</span><span class="lbl">mean area</span><span class="trk"><i style="width:71.5%"></i></span><span class="v">1.86</span></div>
+        <div class="hb" dir="ltr" style="grid-template-columns: 4mm 38mm 1fr 9mm"><span class="v muted" style="font-weight:500">10</span><span class="lbl">worst concavity</span><span class="trk"><i style="width:67.3%"></i></span><span class="v">1.75</span></div>
+        <div class="note" style="margin-top: 2.2mm; font-size: 7.9pt"><b>الاستنتاج:</b> كل الخصائص العشر الأقوى تحقق <span class="ltr">|d| ≥ 1.75</span> و6 منها تتجاوز <span class="ltr">2.0</span> (فصل «كبير جدًا»). أقوى ثلاث خصائص — <span class="ltr">worst concave points</span> و<span class="ltr">worst perimeter</span> و<span class="ltr">mean concave points</span> — تمثل أعلى إشارة منفردة للتمييز بين الفئتين، وهو ما يفسّر قوة Naive Bayes على هذه البيانات.</div>
+      </div>
+    </div>
+
+    <div class="fig">
+      <img src="../assets/fig_histograms.png" alt="Class-conditional histograms for the top 6 features">
+      <div class="cap">شكل §4 من النوتبوك: التوزيعات الشرطية للفئات (Benign بالأزرق · Malignant بالأحمر) لأقوى 6 خصائص حسب |Cohen's d| — يمكن تكبير الصورة والتفاعل معها في صفحة Features داخل الواجهة.</div>
+    </div>
+  </div>
+  <div class="foot"><span>WEGHA CCS · تقرير المشروع وتوزيع الأدوار</span><span>صفحة 4 من 13</span></div>
+</section>
+
+<!-- ======================= PAGE 5 · METHODOLOGY ======================= -->
+<section class="sheet">
+  <div class="inner">
+    <div class="phead">
+      <div class="brandmini"><span class="bm">W</span><span><b>WEGHA CCS</b><small>BREAST CANCER NB WORKSPACE</small></span></div>
+      <span class="ptag">تقرير المشروع · 2026</span>
+    </div>
+    <div class="shead"><span class="snum">04</span><div><h2>المنهجية · خط الأنابيب</h2><p class="kick">ست مراحل متسلسلة من الخام إلى النموذج النهائي والقرار · notebook §6–§14</p></div></div>
+
+    <div class="grid g2">
+      <div class="card"><div class="row" style="align-items:flex-start; justify-content:flex-start"><span class="snum" style="background:#122a25; margin:0 0 0 2.4mm">1</span><div><h3>تحميل البيانات وتجهيز الهدف</h3><p><span class="ltr">load_data(path)</span> تقرأ <span class="ltr">data.csv</span> إن وُجد وإلا تستخدم <span class="ltr">load_breast_cancer</span>. يُحذف <span class="ltr">id</span> و<span class="ltr">Unnamed: 32</span>، ويُعرَّف <span class="ltr">y = 1</span> للخبيث و<span class="ltr">0</span> للحميد، ثم تُفحص الأبعاد والقيم الناقصة والتكرارات.</p></div></div></div>
+      <div class="card"><div class="row" style="align-items:flex-start; justify-content:flex-start"><span class="snum" style="margin:0 0 0 2.4mm">2</span><div><h3>التحليل الاستكشافي</h3><p>ترتيب الخصائص بـ <span class="ltr">Cohen's d</span> ورسم التوزيعات لكل فئة، وفحص الطبيعية بمؤشر <span class="ltr">RMSD</span> قبل وبعد <span class="ltr">PowerTransformer</span>. هذه الخطوة للاستكشاف وتبرير استخدام المحوّل، وليست جزءًا من قرار التصنيف.</p></div></div></div>
+      <div class="card"><div class="row" style="align-items:flex-start; justify-content:flex-start"><span class="snum" style="margin:0 0 0 2.4mm">3</span><div><h3>Gaussian Naive Bayes من الصفر</h3><p>الصنف <span class="ltr">GaussianNaiveBayes(power=False)</span> يحفظ متوسط وتباين كل خاصية لكل فئة (مع إضافة <span class="ltr">1e-12</span> للتباين) و<span class="ltr">log-prior</span>. الدالة <span class="ltr">evidence()</span> تحسب فرق <span class="ltr">log-likelihood</span> بين الفئتين لكل خاصية، و<span class="ltr">log_odds()</span> تجمعها مع <span class="ltr">log-prior</span>، و<span class="ltr">predict_proba()</span> تطبّق السيجمويد.</p></div></div></div>
+      <div class="card"><div class="row" style="align-items:flex-start; justify-content:flex-start"><span class="snum" style="margin:0 0 0 2.4mm">4</span><div><h3>PowerTransformer داخل الطيّات</h3><p>عند <span class="ltr">power=True</span> يُلائَم <span class="ltr">PowerTransformer</span> (تحويل Yeo-Johnson) على بيانات التدريب فقط داخل كل fold ثم يُطبَّق على التحقق، يليه <span class="ltr">StandardScaler</span> المُضمَّن في المحوّل — لمنع أي تسريب من بيانات الاختبار.</p></div></div></div>
+      <div class="card"><div class="row" style="align-items:flex-start; justify-content:flex-start"><span class="snum" style="margin:0 0 0 2.4mm">5</span><div><h3>تقييم متقاطع متداخل</h3><p><span class="ltr">10 seeds × 5-fold StratifiedKFold</span>. في كل تكرار تُحسب <span class="ltr">log-odds</span> خارج الطيّة (OOF) على التدريب فقط، وتُختار العتبة المثالية لكل قاعدة من هذه القيم، ثم تُقاس القواعد الأربعة على الطيّة الخارجية. النتائج = متوسط ± انحراف معياري عبر 10 تكرارات.</p></div></div></div>
+      <div class="card"><div class="row" style="align-items:flex-start; justify-content:flex-start"><span class="snum" style="margin:0 0 0 2.4mm">6</span><div><h3>المعايرة والمقارنة والنموذج النهائي</h3><p>معايرة Platt بتحويل <span class="ltr">log-odds</span> إلى احتمالات معايرة عبر <span class="ltr">LogisticRegression</span> (داخل التدريب)، ثم حساب <span class="ltr">ROC-AUC / PR-AUC / Brier</span> وجدول التكلفة <span class="ltr">r = 1, 3, 5, 10</span> ومقارنة <span class="ltr">LR</span> و<span class="ltr">SVM (RBF)</span> على نفس الطيّات. أخيرًا يُدرَّب <span class="ltr">NB + power</span> على كامل البيانات للحالة التوضيحية 385.</p></div></div></div>
+    </div>
+
+    <div class="grid g2" style="grid-template-columns: 1.25fr 1fr; margin-top: 3mm">
+      <div class="card dark">
+        <h3 style="margin-bottom: 2mm">معادلات القرار داخل النموذج</h3>
+        <div dir="ltr" style="font-family: Consolas, 'Segoe UI', monospace; font-size: 8.4pt; line-height: 2; color: #d9ebe5; text-align: left; direction: ltr">
+          <div>z<sub>j</sub> = StandardScaler(PowerTransformer(x<sub>j</sub>)) &nbsp;<span style="color:#7e938e">// Yeo-Johnson, fitted on training folds only</span></div>
+          <div>evidence<sub>j</sub>(x) = log N(z<sub>j</sub>; μ<sub>1j</sub>, σ<sup>2</sup><sub>1j</sub>) − log N(z<sub>j</sub>; μ<sub>0j</sub>, σ<sup>2</sup><sub>0j</sub>)</div>
+          <div>log-odds(x) = log(π<sub>1</sub> / π<sub>0</sub>) + Σ<sub>j</sub> evidence<sub>j</sub>(x)</div>
+          <div>P(malignant | x) = σ(log-odds(x)) = 1 / (1 + e<sup>−log-odds(x)</sup>)</div>
+          <div>Bayes threshold(r) = 1 / (1 + r) &nbsp;&nbsp;· cost = FP + r · FN</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>القواعد الأربعة · لماذا log-odds؟</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:1.6mm; margin: 1.6mm 0 2.2mm">
+          <span class="pill">threshold 0.5</span><span class="pill o">best F1</span><span class="pill v">recall ≥ 0.90</span><span class="pill y">recall ≥ 0.95</span>
+        </div>
+        <p style="font-size: 8pt">لأن احتمالات Naive Bayes الخام تتكدّس قرب 0 و1 نتيجة افتراض استقلال الخصائص، تُبنى العتبات وتُختار على <span class="ltr">log-odds</span> حيث الإشارة أوضح، ثم تُحوَّل إلى احتمالات معايرة بـ <b>Platt scaling</b> عند حساب Brier score وقرارات التكلفة.</p>
+        <div class="note y" style="margin-top: 2.2mm; font-size: 7.9pt"><b>مبدأ أساسي:</b> لا يُستخدم أي جزء من بيانات الاختبار في تدريب النموذج أو المحوّل أو المعايرة أو اختيار العتبة — كل أولئك يُلائَمون داخل التدريب فقط.</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>WEGHA CCS · تقرير المشروع وتوزيع الأدوار</span><span>صفحة 5 من 13</span></div>
+</section>
+
+<!-- ======================= PAGE 6 · RESULTS ======================= -->
+<section class="sheet">
+  <div class="inner">
+    <div class="phead">
+      <div class="brandmini"><span class="bm">W</span><span><b>WEGHA CCS</b><small>BREAST CANCER NB WORKSPACE</small></span></div>
+      <span class="ptag">تقرير المشروع · 2026</span>
+    </div>
+    <div class="shead"><span class="snum">05</span><div><h2>نتائج التقييم المتقاطع</h2><p class="kick">10 seeds × 5-fold StratifiedKFold · العتبة تُختار من OOF log-odds للتدريب فقط · Mean ± Std</p></div></div>
+
+    <div class="grid g4" style="margin-bottom: 3mm">
+      <div class="stat orange"><b>0.960</b><small>أفضل Precision<br>NB + power · recall ≥ 0.90</small></div>
+      <div class="stat"><b>0.951</b><small>أفضل Recall<br>NB · recall ≥ 0.95</small></div>
+      <div class="stat violet"><b>0.931</b><small>أفضل F1-Score<br>NB + power · threshold 0.5</small></div>
+      <div class="stat mint"><b>0.908</b><small>أفضل F1 لـ NB وحدها<br>threshold 0.5</small></div>
+    </div>
+
+    <div class="tw">
+      <table class="tbl">
+        <thead><tr><th style="width: 21%">النموذج</th><th style="width: 22%">قاعدة القرار</th><th class="c" style="width: 19%">Precision</th><th class="c" style="width: 19%">Recall</th><th class="c" style="width: 19%">F1-Score</th></tr></thead>
+        <tbody>
+          <tr><td><b>NB</b></td><td><span class="ltr">threshold 0.5</span></td><td class="c num">0.920 ± 0.005</td><td class="c num">0.897 ± 0.003</td><td class="c num">0.908 ± 0.003</td></tr>
+          <tr><td><b>NB</b></td><td><span class="ltr">best F1</span></td><td class="c num">0.895 ± 0.017</td><td class="c num">0.920 ± 0.020</td><td class="c num">0.907 ± 0.004</td></tr>
+          <tr><td><b>NB</b></td><td><span class="ltr">recall ≥ 0.90</span></td><td class="c num">0.920 ± 0.009</td><td class="c num">0.897 ± 0.006</td><td class="c num">0.908 ± 0.005</td></tr>
+          <tr style="border-bottom: .7mm solid #cfdfda"><td><b>NB</b></td><td><span class="ltr">recall ≥ 0.95</span></td><td class="c num">0.885 ± 0.006</td><td class="c num hi">0.951 ± 0.003 ★</td><td class="c num">0.917 ± 0.003</td></tr>
+          <tr><td><b>NB + power</b></td><td><span class="ltr">threshold 0.5</span></td><td class="c num">0.942 ± 0.001</td><td class="c num">0.921 ± 0.004</td><td class="c num hi-v">0.931 ± 0.002 ★</td></tr>
+          <tr><td><b>NB + power</b></td><td><span class="ltr">best F1</span></td><td class="c num">0.947 ± 0.006</td><td class="c num">0.903 ± 0.007</td><td class="c num">0.924 ± 0.004</td></tr>
+          <tr><td><b>NB + power</b></td><td><span class="ltr">recall ≥ 0.90</span></td><td class="c num hi-o">0.960 ± 0.006 ★</td><td class="c num">0.898 ± 0.006</td><td class="c num">0.928 ± 0.005</td></tr>
+          <tr><td><b>NB + power</b></td><td><span class="ltr">recall ≥ 0.95</span></td><td class="c num">0.864 ± 0.009</td><td class="c num">0.950 ± 0.005</td><td class="c num">0.905 ± 0.003</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cap" style="text-align: right; margin-top: 1.6mm">★ أفضل قيمة في كل عمود · جميع القيم مأخوذة حرفيًا من مخرج الجدول في النوتبوك (§8) — 8 تكوينات = نموذجان × 4 قواعد قرار.</p>
+
+    <h3 class="sec" style="margin-top: 4mm">قراءة النتائج</h3>
+    <div class="grid g2">
+      <div class="card mint">
+        <h3>PowerTransformer يرفع الأداء الكلي</h3>
+        <p>عند العتبة الافتراضية 0.5 يرتفع F1 من <b>0.908</b> (NB) إلى <b>0.931</b> (NB + power) مع Precision أعلى (0.942 مقابل 0.920) وRecall أعلى (0.921 مقابل 0.897) في الوقت نفسه — تحسّن متوازن لا يقوم على مقايضة.</p>
+      </div>
+      <div class="card">
+        <h3>القاعدة تُحدَّد حسب هدف السريري</h3>
+        <p>إذا كان الهدف تقليل الإنذارات الكاذبة: قاعدة <span class="ltr">recall ≥ 0.90</span> مع NB + power تعطي أعلى Precision <b>0.960</b>. وإذا كان الهدف عدم تفويت أي حالة: <span class="ltr">recall ≥ 0.95</span> ترفع Recall إلى <b>0.950–0.951</b> عند Precision 0.864–0.885. النموذج الأكثر توازنًا عمليًا هو <b>NB + power · threshold 0.5</b> بأعلى F1 (0.931) وانحراف معياري صغير جدًا.</p>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top: 3mm"><b>شفافية المنهج:</b> اختيار العتبة نفسها يتم داخل كل تكرار من التقييم باستخدام OOF log-odds على التدريب فقط، ثم تُقيَّم القاعدة على الطيّة الخارجية. لا تُستخدم بيانات الاختبار في أي قرار تدريبي، والنتائج المجمّعة عبر 10 تكرارات تُظهر استقرارًا واضحًا (انحرافات معيارية بين 0.001 و0.020).</div>
+    <h3 class="sec" style="margin-top: 3.4mm">ماذا نختار عمليًا؟ ثلاثة سيناريوهات</h3>
+    <div class="grid g3" style="gap: 2.6mm">
+      <div class="card orange" style="padding: 2.8mm 3.2mm">
+        <h3 style="font-size: 9.4pt; margin-bottom: 1mm">أقل إنذارات كاذبة</h3>
+        <p style="font-size: 8pt">اختر <b class="ltr">NB + power · recall ≥ 0.90</b> لأعلى Precision <b>0.960</b> مع Recall 0.898 — مناسب عندما يكون فحص الحالات الإيجابية مكلفًا ويجب تقليل الـ FP.</p>
+      </div>
+      <div class="card mint" style="padding: 2.8mm 3.2mm">
+        <h3 style="font-size: 9.4pt; margin-bottom: 1mm">أعلى توازن عام</h3>
+        <p style="font-size: 8pt">اختر <b class="ltr">NB + power · threshold 0.5</b> لأعلى F1 <b>0.931</b> مع Precision 0.942 وRecall 0.921 وانحراف معياري لا يتجاوز 0.004 — أفضل نقطة تشغيل افتراضية.</p>
+      </div>
+      <div class="card violet" style="padding: 2.8mm 3.2mm">
+        <h3 style="font-size: 9.4pt; margin-bottom: 1mm">عدم تفويت أي حالة</h3>
+        <p style="font-size: 8pt">اختر قاعدة <b class="ltr">recall ≥ 0.95</b>: ترفع Recall إلى <b>0.950–0.951</b> مع Precision 0.864–0.885 — تُستخدم عندما تكون كلفة الـ FN عالية جدًا (r ≥ 5 في جدول التكلفة).</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>WEGHA CCS · تقرير المشروع وتوزيع الأدوار</span><span>صفحة 6 من 13</span></div>
+</section>
+
+<!-- ======================= PAGE 7 · CALIBRATION & COST ======================= -->
+<section class="sheet">
+  <div class="inner">
+    <div class="phead">
+      <div class="brandmini"><span class="bm">W</span><span><b>WEGHA CCS</b><small>BREAST CANCER NB WORKSPACE</small></span></div>
+      <span class="ptag">تقرير المشروع · 2026</span>
+    </div>
+    <div class="shead"><span class="snum">06</span><div><h2>التمييز والمعايرة والقرار حسب التكلفة</h2><p class="kick">ROC-AUC · PR-AUC · Brier (خام ومعاير) · Platt scaling · عتبة بايز 1/(1+r) · notebook §9, §11, §12</p></div></div>
+
+    <div class="grid g2" style="grid-template-columns: 1fr 1fr; margin-bottom: 2.6mm">
+      <div>
+        <h3 class="sec">قدرة الترتيب وجودة الاحتمالات</h3>
+        <div class="tw">
+          <table class="tbl compact">
+            <thead><tr><th>النموذج</th><th class="c">ROC-AUC</th><th class="c">PR-AUC</th><th class="c">Brier خام</th><th class="c">Brier معاير</th></tr></thead>
+            <tbody>
+              <tr><td><b>NB</b></td><td class="c num">0.9867</td><td class="c num">0.9802</td><td class="c num">0.0632</td><td class="c num">0.0447</td></tr>
+              <tr><td><b>NB + power</b></td><td class="c num">0.9859</td><td class="c num">0.9810</td><td class="c num hi">0.0493</td><td class="c num hi">0.0411</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size: 8pt; color: #3c514c; margin-top: 2mm">قدرة الترتيب متقاربة جدًا (ROC-AUC 0.9867 مقابل 0.9859)، لكن <b>PowerTransformer يحسّن جودة الاحتمالات</b> بوضوح: Brier الخام ينخفض من 0.0632 إلى 0.0493. بعد معايرة Platt يصبح <b>0.0411</b> لـ NB + power مقابل 0.0447 لـ NB (الأقل أفضل).</p>
+      </div>
+      <div class="note v" style="align-self: end">
+        <b>كيف تتم المعايرة؟</b> تُلائَم <span class="ltr">LogisticRegression</span> على <span class="ltr">log-odds</span> النموذج (داخل التدريب فقط) لتحويلها إلى احتمالات معايرة، ثم تُحسب Brier score على الاحتمالات المعايرة. هذه الاحتمالات هي المستخدمة في جدول التكلفة أدناه. منحنى PR على اليسار يُظهر أن كلا النموذجين يحافظان على Precision مرتفع حتى Recall يقارب 0.95، ثم ينهار المنحنى سريعًا بعد ذلك.
+      </div>
+    </div>
+
+    <div class="fig" style="margin-bottom: 2.6mm">
+      <img src="../assets/fig_pr_calibration.png" alt="Precision-Recall curve and Platt calibration plot">
+      <div class="cap">شكل §11 من النوتبوك: منحنى Precision–Recall (يسار) ومنحنى المعايرة بعد Platt scaling (يمين) للنموذجين NB و NB + power في التكرار الأول.</div>
+    </div>
+
+    <h3 class="sec">القرار حسب تكلفة الخطأ <span class="muted" style="font-weight: 400; font-size: 7.6pt">— r = تكلفة الـ FN مقارنةً بالـ FP · العتبة = 1/(1+r)</span></h3>
+    <div class="tw">
+      <table class="tbl compact">
+        <thead><tr><th class="c">r</th><th class="c">Threshold</th><th class="c">FN</th><th class="c">FP</th><th class="c">Precision</th><th class="c">Recall</th><th class="c">Cost = FP + r·FN</th><th>القرار</th></tr></thead>
+        <tbody>
+          <tr style="background:#f3fbf7"><td class="c"><b>1</b></td><td class="c num">0.500</td><td class="c num">20</td><td class="c num">12</td><td class="c num">0.941</td><td class="c num">0.906</td><td class="c num hi-y">32 ★</td><td>أقل تكلفة إجمالية · توازن بين FN و FP</td></tr>
+          <tr><td class="c"><b>3</b></td><td class="c num">0.250</td><td class="c num">10</td><td class="c num">33</td><td class="c num">0.860</td><td class="c num">0.953</td><td class="c num">63</td><td>FN أقل إلى النصف (10) مقابل FP أعلى</td></tr>
+          <tr><td class="c"><b>5</b></td><td class="c num">0.167</td><td class="c num">6</td><td class="c num">46</td><td class="c num">0.817</td><td class="c num">0.972</td><td class="c num">76</td><td>Recall 0.972 · FP 46</td></tr>
+          <tr><td class="c"><b>10</b></td><td class="c num">0.091</td><td class="c num">5</td><td class="c num">59</td><td class="c num">0.778</td><td class="c num">0.976</td><td class="c num">109</td><td>أعلى Recall (207 من 212) · FP 59</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note o" style="margin-top: 2.4mm"><b>الخلاصة:</b> كلما ارتفعت تكلفة تفويت الحالة الخبيثة (r) تدفع العتبة نحو التقاط حالات أكثر: عند r = 10 يرتفع Recall إلى 0.976 (يُكتشف 207 من 212) لكن FP يرتفع إلى 59 والتكلفة الكلية إلى 109. عند r = 1 تكون التكلفة الدنيا <b>32</b> (FN = 20، FP = 12) وهي النقطة الأكثر توازنًا — وتظهر في الواجهة كصف مميز في جدول التكلفة.</div>
+  </div>
+  <div class="foot"><span>WEGHA CCS · تقرير المشروع وتوزيع الأدوار</span><span>صفحة 7 من 13</span></div>
+</section>
+
+<!-- ======================= PAGE 8 · COMPARISON + FINAL ======================= -->
+<section class="sheet">
+  <div class="inner">
+    <div class="phead">
+      <div class="brandmini"><span class="bm">W</span><span><b>WEGHA CCS</b><small>BREAST CANCER NB WORKSPACE</small></span></div>
+      <span class="ptag">تقرير المشروع · 2026</span>
+    </div>
+    <div class="shead"><span class="snum">07</span><div><h2>مقارنة النماذج والنموذج النهائي</h2><p class="kick">نفس الطيّات · العتبة الافتراضية 0.5 · LR و SVM مع StandardScaler · notebook §13–§14</p></div></div>
+
+    <div class="grid g2" style="grid-template-columns: 1.12fr 1fr; margin-bottom: 3mm">
+      <div>
+        <h3 class="sec">مقارنة بنماذج أخرى</h3>
+        <div class="tw">
+          <table class="tbl compact">
+            <thead><tr><th>النموذج</th><th class="c">Precision</th><th class="c">Recall</th><th class="c">F1-Score</th><th class="c">الترتيب</th></tr></thead>
+            <tbody>
+              <tr><td><b>NB</b></td><td class="c num">0.920</td><td class="c num">0.897</td><td class="c num">0.908</td><td class="c">4</td></tr>
+              <tr><td><b>NB + power</b></td><td class="c num">0.942</td><td class="c num">0.921</td><td class="c num">0.931</td><td class="c">3</td></tr>
+              <tr><td><b>Logistic Regression</b></td><td class="c num hi-v">0.983</td><td class="c num hi-v">0.963</td><td class="c num hi-v">0.973 ★</td><td class="c"><span class="pill v">الأفضل</span></td></tr>
+              <tr><td><b>SVM (RBF)</b></td><td class="c num">0.976</td><td class="c num">0.962</td><td class="c num">0.969</td><td class="c">2</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note" style="margin-top: 2.4mm; font-size: 8pt"><b>الاستنتاج:</b> Logistic Regression يتصدر المقاييس الثلاثة (F1 = 0.973) ويليه RBF SVM (0.969) على نفس الطيّات. لكن <b>NB + power</b> (F1 = 0.931) هو أقوى نسخة من Naive Bayes ويتفوق على NB الخام (0.908) في المقاييس الثلاثة، مع ميزة الشفافية الكاملة وقابلية تفسير كل قرار خاصيةً خاصية — ولذلك اختير لتفسير الحالة 385 وللمحاكي التفاعلي.</div>
+      </div>
+      <div class="card dark">
+        <h3>النموذج النهائي · GaussianNaiveBayes(power=True)</h3>
+        <p style="margin-bottom: 2mm">مُدرَّب على كامل البيانات (569 عينة) بعد تحويل Yeo-Johnson + StandardScaler. يُستخدم <b>للعرض والتفسير</b> فقط، وليس لتقييم الأداء (التقييم أعلاه تم على طيّات منفصلة).</p>
+        <div class="grid g3" style="gap: 2mm">
+          <div class="stat dark" style="padding: 2mm 1.6mm"><b style="font-size: 13pt">0.564</b><small>P(malignant) · غير معاير</small></div>
+          <div class="stat dark" style="padding: 2mm 1.6mm"><b style="font-size: 13pt">0.2593</b><small>log-odds</small></div>
+          <div class="stat dark" style="padding: 2mm 1.6mm"><b style="font-size: 13pt; color:#f0a075">385</b><small>true label: malignant</small></div>
+        </div>
+        <p style="font-size: 7.8pt; margin-top: 2.2mm; color: #a9bcb7">الحالة 385 هي الحالة الأقرب لحد القرار (أصغر <span class="ltr">|log-odds|</span> بين كل العينات)؛ لذلك اختارها النوتبوك مثالًا لتفسير الأدلة: <b style="color:#e79aa2">موجب ← يدفع نحو الخبيث</b> · <b style="color:#8ce0c2">سالب ← يدفع نحو الحميد</b>.</p>
+      </div>
+    </div>
+
+    <h3 class="sec">الحالة 385 · أقوى 10 مساهمات في القرار (evidence بالـ log-odds)</h3>
+    <div class="grid g2" style="grid-template-columns: 1.05fr 1fr; align-items: center">
+      <div>
+        <div class="tw" style="margin-bottom: 2.2mm">
+          <table class="tbl compact">
+            <thead><tr><th>#</th><th>الخاصية</th><th class="c">Evidence</th><th>الاتجاه</th><th>#</th><th>الخاصية</th><th class="c">Evidence</th><th>الاتجاه</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td class="ltr">mean compactness</td><td class="c num"><span dir="ltr">−1.808</span></td><td><span class="pill">حميد</span></td><td>6</td><td class="ltr">worst concave points</td><td class="c num"><span dir="ltr">+0.907</span></td><td><span class="pill o">خبيث</span></td></tr>
+              <tr><td>2</td><td class="ltr">worst compactness</td><td class="c num"><span dir="ltr">−1.440</span></td><td><span class="pill">حميد</span></td><td>7</td><td class="ltr">worst symmetry</td><td class="c num"><span dir="ltr">−0.777</span></td><td><span class="pill">حميد</span></td></tr>
+              <tr><td>3</td><td class="ltr">worst texture</td><td class="c num"><span dir="ltr">+1.084</span></td><td><span class="pill o">خبيث</span></td><td>8</td><td class="ltr">mean concave points</td><td class="c num"><span dir="ltr">+0.753</span></td><td><span class="pill o">خبيث</span></td></tr>
+              <tr><td>4</td><td class="ltr">mean texture</td><td class="c num"><span dir="ltr">+0.966</span></td><td><span class="pill o">خبيث</span></td><td>9</td><td class="ltr">worst fractal dimension</td><td class="c num"><span dir="ltr">−0.687</span></td><td><span class="pill">حميد</span></td></tr>
+              <tr><td>5</td><td class="ltr">concave points error</td><td class="c num"><span dir="ltr">+0.916</span></td><td><span class="pill o">خبيث</span></td><td>10</td><td class="ltr">mean smoothness</td><td class="c num"><span dir="ltr">−0.675</span></td><td><span class="pill">حميد</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size: 8pt; color: #3c514c">المحصلة النهائية لجميع الخصائص الثلاثين (بما فيها غير المعروضة هنا) تعطي <span class="ltr">log-odds = 0.2593</span> أي <b>P(malignant) = 0.564</b> — قرار قريب جدًا من الحد يفوز فيه الخبيث بفارق ضئيل، ولذلك سُمّيت «الحالة الأقرب للحد». تُعاد هذه الحالة حيًّا داخل صفحة Assessment في الواجهة بنفس القيم والمعاملات.</p>
+      </div>
+      <div class="fig">
+        <img src="../assets/fig_case_evidence.png" alt="Top 10 feature evidence for case 385" style="max-height: 58mm; width: auto; margin: 0 auto">
+        <div class="cap">شكل §14 من النوتبوك: أقوى 10 خصائص تأثيرًا في قرار الحالة 385.</div>
+      </div>
+    </div>
+
+    <h3 class="sec" style="margin-top: 3mm">مصفوفات الارتباك · NB + power · التكرار الأول (seed 0)</h3>
+    <div class="grid g2" style="grid-template-columns: 1.45fr 1fr; align-items: center">
+      <div class="fig">
+        <img src="../assets/fig_confusion_matrices.png" alt="Confusion matrices for the four decision rules">
+        <div class="cap">شكل §10 من النوتبوك: مصفوفات الارتباك للقواعد الأربعة (TN يسار أعلى · FP · FN · TP).</div>
+      </div>
+      <div class="tw">
+        <table class="tbl compact">
+          <thead><tr><th>القاعدة</th><th class="c">TN</th><th class="c">FP</th><th class="c">FN</th><th class="c">TP</th></tr></thead>
+          <tbody>
+            <tr><td><span class="ltr">threshold 0.5</span></td><td class="c num">345</td><td class="c num">12</td><td class="c num">16</td><td class="c num">196</td></tr>
+            <tr><td><span class="ltr">best F1</span></td><td class="c num">347</td><td class="c num">10</td><td class="c num">20</td><td class="c num">192</td></tr>
+            <tr><td><span class="ltr">recall ≥ 0.90</span></td><td class="c num">349</td><td class="c num">8</td><td class="c num">24</td><td class="c num">188</td></tr>
+            <tr><td><span class="ltr">recall ≥ 0.95</span></td><td class="c num">323</td><td class="c num">34</td><td class="c num">10</td><td class="c num">202</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>WEGHA CCS · تقرير المشروع وتوزيع الأدوار</span><span>صفحة 8 من 13</span></div>
+</section>
+
+<!-- ======================= PAGE 9 · DIGITAL PRODUCT ======================= -->
+<section class="sheet p9">
+  <div class="inner">
+    <div class="phead">
+      <div class="brandmini"><span class="bm">W</span><span><b>WEGHA CCS</b><small>BREAST CANCER NB WORKSPACE</small></span></div>
+      <span class="ptag">تقرير المشروع · 2026</span>
+    </div>
+    <div class="shead"><span class="snum">08</span><div><h2>المنتج الرقمي · الواجهة التفاعلية</h2><p class="kick">تطبيق ويب ثابت (HTML + CSS + JavaScript) يعمل محليًا وأونلاين · 8 صفحات مرتبطة بالنوتبوك</p></div></div>
+
+    <div class="grid g2 p9grid" style="margin-bottom: 2.6mm">
+      <div class="fig" style="border-color:#2a3b38; padding: 1.6mm; background:#0c1213">
+        <img src="../assets/dashboard_ui.png" alt="WEGHA CCS dashboard">
+        <div class="cap" style="color:#93a6a1; margin-top: 1.4mm">لقطة من الصفحة الرئيسية (Dashboard) على الموقع المنشور — KPI Cards، رسم المقاييس التفاعلي، توزيع الفئات، وجدول ربط المخرجات.</div>
+      </div>
+      <div class="stack">
+        <div class="card mint">
+          <h3>واجهة تعمل بدون إنترنت</h3>
+          <p>ملفات ثابتة فقط: <span class="ltr">index.html</span> + <span class="ltr">styles.css</span> + <span class="ltr">app.js</span> + <span class="ltr">data.js</span> + الصور. لا مكتبات خارجية ولا CDN، ويمكن فتح <span class="ltr">index.html</span> محليًا أو استخدام الرابط المنشور مباشرة.</p>
+        </div>
+        <div class="card">
+          <h3>تصميم مستوحى من Cardioscope</h3>
+          <p>شريط جانبي داكن، بطاقات KPI، لوحات إحصائية ورسوم بيانية بألوان <span class="ltr">Mint / Orange / Violet / Yellow</span>، وتصميم متجاوب مع الشاشات الصغيرة.</p>
+        </div>
+        <div class="card">
+          <h3>تفاعل حقيقي وليس صورًا</h3>
+          <p>بحث وفلترة جداول البيانات، اختيار النموذج والقاعدة، مستكشف Confusion Matrix، Lightbox للصور، إعدادات محفوظة في <span class="ltr">localStorage</span>، وتصنيف صفحات عبر <span class="ltr">#hash</span>.</p>
+        </div>
+        <div class="card violet">
+          <h3>محاكي النموذج الحي (Assessment)</h3>
+          <p>30 حقل إدخال يُحسب منها <span class="ltr">log-odds</span> والاحتمال وأشرطة الـ Evidence لحظيًا داخل المتصفح باستخدام معاملات النموذج النهائي المُصدَّرة من النوتبوك — الحالة 385 تعطي <b>0.564</b> بدون أي خادم.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sec">صفحات المشروع الثمانية</h3>
+    <div class="tw" style="margin-bottom: 3mm">
+      <table class="tbl compact">
+        <thead><tr><th style="width: 15%">الصفحة</th><th style="width: 56%">المحتوى الرئيسي</th><th>مصدر النوتبوك / الربط</th></tr></thead>
+        <tbody>
+          <tr><td><b>Dashboard</b></td><td>ملخص KPI: 569 عينة · أفضل Precision 96.0% · Recall 95.1% · F1 93.1% · توزيع الفئات 357/212 · رسم مقاييس تفاعلي · خريطة المخرجات</td><td>§3, §4, §5, §8, §9, §10, §12, §13, §14</td></tr>
+          <tr><td><b>Dataset</b></td><td><span class="ltr">X.head()</span> لكل الأعمدة الثلاثين + <span class="ltr">describe().T</span> بـ 30 صفًا مع بحث وفلترة (mean / error / worst) وتصدير CSV</td><td>§2–§3 · exec 3</td></tr>
+          <tr><td><b>Features</b></td><td>Cohen's d لأقوى 10 خصائص مع أشرطة + جدول وفحص RMSD (<span class="ltr">0.0478 → 0.0229</span>) + صورة الـ Histograms</td><td>§4–§5 · exec 4–5</td></tr>
+          <tr><td><b>Evaluation</b></td><td>جدول النتائج الثمانية Mean ± Std + بطاقات القيم + مستكشف Confusion Matrix لكل قاعدة (TN/FP/FN/TP + Accuracy/Specificity) + جدول التكلفة + صورة المصفوفات</td><td>§8, §10, §12 · exec 8, 10, 12</td></tr>
+          <tr><td><b>Insights</b></td><td>جدول ROC-AUC / PR-AUC / Brier خام ومعاير + جدول مقارنة النماذج مع أشرطة + صورة PR & Calibration</td><td>§9, §11, §13 · exec 9, 11, 13</td></tr>
+          <tr><td><b>Assessment</b></td><td>محاكي حي للنموذج النهائي (<span class="ltr">30 مدخل → P + Log-odds + Evidence</span>) مع أزرار تحميل الحالة 385 ومتوسطات البيانات + صورة أدلة الحالة</td><td>§6, §14 · exec 14</td></tr>
+          <tr><td><b>Reports</b></td><td>9 ملفات CSV (النتائج، الإحصائيات، curves، التكلفة، المقارنة، Cohen، RMSD، Confusion counts، المعاينة) + تقرير مطبوع شامل</td><td>جميع المخرجات</td></tr>
+          <tr><td><b>Settings</b></td><td>اسم مساحة العمل وخط المرجع في الرسم (محفوظان في المتصفح) + استعادة الافتراضي</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid g3" style="gap: 2.4mm">
+      <div class="card"><h3 style="font-size: 9pt">⤓ تحميل النوتبوك</h3><p style="font-size: 7.8pt">زر في القائمة الجانبية ينزّل <span class="ltr">wegha_ccs_notebook.ipynb</span>: 29 خلية (14 كود + 15 شرح) بدون كومنتات مع التحقق من تطابق الـ tokens.</p></div>
+      <div class="card"><h3 style="font-size: 9pt">📊 تقارير للعرض والمشاركة</h3><p style="font-size: 7.8pt">تصدير 9 ملفات CSV بترميز UTF-8 (تفتح في Excel) + تقرير HTML قابل للطباعة يشمل الجداول والنتائج + عرض تقديمي على الويب.</p></div>
+      <div class="card"><h3 style="font-size: 9pt">🌐 النشر على GitHub Pages</h3><p style="font-size: 7.8pt">المستودع العام: <span class="ltr">github.com/IABAI-2005/wegha-ccs</span><br>الموقع: <span class="ltr">iabai-2005.github.io/wegha-ccs</span></p></div>
+    </div>
+  </div>
+  <div class="foot"><span>WEGHA CCS · تقرير المشروع وتوزيع الأدوار</span><span>صفحة 9 من 13</span></div>
+</section>
+
+<!-- ======================= PAGE 10 · TEAM OVERVIEW ======================= -->
+<section class="sheet">
+  <div class="inner">
+    <div class="phead">
+      <div class="brandmini"><span class="bm">W</span><span><b>WEGHA CCS</b><small>BREAST CANCER NB WORKSPACE</small></span></div>
+      <span class="ptag">تقرير المشروع · 2026</span>
+    </div>
+    <div class="shead"><span class="snum">09</span><div><h2>الفريق وتوزيع الأدوار</h2><p class="kick">9 أعضاء · 5 محاور عمل · كل مخرج من مخرجات المشروع له مسؤول واضح</p></div></div>
+
+    <p class="lead">يتكوّن فريق <b>WEGHA CCS</b> من <b>9 أعضاء</b> بقيادة <b>إسماعيل أحمد</b>. قُسِّم العمل إلى خمسة محاور مترابطة تغطي رحلة المشروع كاملة: من فهم البيانات والتحليل الاستكشافي، إلى النمذجة والتحقق المتقاطع، فالمعايرة والمقارنة والنموذج النهائي، وصولًا إلى المنتج الرقمي والتوثيق والنشر. كل عضو مسؤول عن مخرجاته ومراجعتها، والقائد يراجع كل مرحلة قبل اعتمادها ودمجها.</p>
+
+    <div class="tw" style="margin-bottom: 3mm">
+      <table class="tbl compact">
+        <thead><tr><th class="c" style="width: 5%">#</th><th style="width: 17%">العضو</th><th style="width: 24%">الدور</th><th style="width: 14%">المحور</th><th>أبرز المخرجات والمسؤوليات</th></tr></thead>
+        <tbody>
+          <tr class="rowlead"><td class="c"><b>1</b></td><td><b>إسماعيل أحمد</b> <span class="pill o">Team Leader</span></td><td>Project &amp; Integration Lead</td><td>القيادة والتكامل</td><td>تخطيط المهام ومتابعة المراحل · اعتماد المنهجية ومعايير النجاح · مراجعة الكود والنتائج · التكامل والنشر على GitHub Pages · التسليم النهائي</td></tr>
+          <tr><td class="c"><b>2</b></td><td><b>عمر طه</b></td><td>Data Engineering &amp; Quality</td><td>البيانات والتحليل</td><td>تحميل البيانات وتجهيز <span class="ltr">X, y</span> · فحوصات الجودة (<span class="ltr">569×30 · 0 missing · 0 duplicates</span>) · صفحة Dataset والفلترة وتصدير CSV</td></tr>
+          <tr><td class="c"><b>3</b></td><td><b>محمد خفاجي</b></td><td>EDA &amp; Feature Analysis</td><td>البيانات والتحليل</td><td>Cohen's d وترتيب أقوى 10 خصائص · رسومات Histograms · فحص RMSD (<span class="ltr">0.0478 → 0.0229</span>) · صفحة Features والاستنتاجات</td></tr>
+          <tr><td class="c"><b>4</b></td><td><b>محمد السيد</b></td><td>Naive Bayes Modeling</td><td>النمذجة والتحقق</td><td><span class="ltr">GaussianNaiveBayes</span> من الصفر (fit / evidence / log-odds / predict_proba) · دمج PowerTransformer · تصدير معاملات النموذج النهائي</td></tr>
+          <tr><td class="c"><b>5</b></td><td><b>محمد الجاويش</b></td><td>Validation &amp; Metrics</td><td>النمذجة والتحقق</td><td>بروتوكول 10 seeds × 5-fold · اختيار العتبة من OOF log-odds · القواعد الأربعة · Mean ± Std · Confusion counts · صفحة Evaluation</td></tr>
+          <tr><td class="c"><b>6</b></td><td><b>محمد وجدي</b></td><td>Calibration &amp; Cost Analysis</td><td>المعايرة والتحليل</td><td>معايرة Platt · Brier خام/معاير · ROC-AUC و PR-AUC ومنحنياتهما · عتبة بايز <span class="ltr">1/(1+r)</span> وجدول التكلفة · صفحة Insights</td></tr>
+          <tr><td class="c"><b>7</b></td><td><b>محمد أحمد</b></td><td>Benchmarking &amp; Case Study</td><td>المعايرة والتحليل</td><td>مقارنة NB / NB+power مع LR و SVM (RBF) · النموذج النهائي على كامل البيانات · الحالة 385 وتفسير الأدلة · صفحة Assessment</td></tr>
+          <tr><td class="c"><b>8</b></td><td><b>فارس أحمد</b></td><td>Frontend &amp; Visualization</td><td>المنتج والجودة</td><td>تنفيذ الواجهة الداكنة (Sidebar · KPI · Panels) · الرسوم التفاعلية و Lightbox · محاكي النموذج الحي · التجاوب مع الشاشات</td></tr>
+          <tr><td class="c"><b>9</b></td><td><b>عمر الفقي</b></td><td>QA, Reports &amp; Documentation</td><td>المنتج والجودة</td><td>اختبار الصفحات والأزرار ومطابقة الأرقام للنوتبوك · 9 ملفات CSV والتقرير المطبوع · تنضيف النوتبوك من الكومنتات · README والتوثيق</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sec">محاور العمل الخمسة</h3>
+    <div class="grid g5" style="gap: 2.2mm">
+      <div class="card" style="border-top: 1mm solid #e0864f; padding: 2.6mm 2.6mm"><h3 style="font-size: 8.8pt">القيادة والتكامل</h3><p style="font-size: 7.8pt"><b>إسماعيل أحمد</b><br>التخطيط · المراجعة · النشر والتسليم</p></div>
+      <div class="card" style="border-top: 1mm solid #2c9176; padding: 2.6mm 2.6mm"><h3 style="font-size: 8.8pt">البيانات والتحليل</h3><p style="font-size: 7.8pt"><b>عمر طه</b><br><b>محمد خفاجي</b><br>الجودة · EDA · الخصائص</p></div>
+      <div class="card" style="border-top: 1mm solid #2c9176; padding: 2.6mm 2.6mm"><h3 style="font-size: 8.8pt">النمذجة والتحقق</h3><p style="font-size: 7.8pt"><b>محمد السيد</b><br><b>محمد الجاويش</b><br>النموذج · التقييم المتقاطع</p></div>
+      <div class="card" style="border-top: 1mm solid #8d77dd; padding: 2.6mm 2.6mm"><h3 style="font-size: 8.8pt">المعايرة والتحليل</h3><p style="font-size: 7.8pt"><b>محمد وجدي</b><br><b>محمد أحمد</b><br>Calibration · Cost · Benchmarking</p></div>
+      <div class="card" style="border-top: 1mm solid #2c9176; padding: 2.6mm 2.6mm"><h3 style="font-size: 8.8pt">المنتج والجودة</h3><p style="font-size: 7.8pt"><b>فارس أحمد</b><br><b>عمر الفقي</b><br>الواجهة · الاختبار والتوثيق</p></div>
+    </div>
+
+    <div class="note" style="margin-top: 3mm"><b>ملاحظة تنظيمية:</b> التوزيع أعلاه يضمن أن لكل مخرج في المشروع — من الخلية الأولى في النوتبوك إلى زر التحميل في الواجهة — مسؤولًا مباشرًا ومراجعًا نهائيًا (القائد). الصفحات التالية تعرض بطاقة تفصيلية لكل عضو: مهامه، والمخرجات المطلوبة منه.</div>
+  </div>
+  <div class="foot"><span>WEGHA CCS · تقرير المشروع وتوزيع الأدوار</span><span>صفحة 10 من 13</span></div>
+</section>
+
+<!-- ======================= PAGE 11 · ROLE CARDS 1 ======================= -->
+<section class="sheet">
+  <div class="inner">
+    <div class="phead">
+      <div class="brandmini"><span class="bm">W</span><span><b>WEGHA CCS</b><small>BREAST CANCER NB WORKSPACE</small></span></div>
+      <span class="ptag">تقرير المشروع · 2026</span>
+    </div>
+    <div class="shead"><span class="snum">10</span><div><h2>بطاقات الأدوار · القيادة والبيانات والنمذجة</h2><p class="kick">تفصيل مهام كل عضو ومخرجاته المرتبطة · (1 من 2)</p></div></div>
+
+    <div class="card dark" style="display: grid; grid-template-columns: .92fr 1.45fr; gap: 4mm; padding: 3.4mm 4mm; margin-bottom: 3mm">
+      <div>
+        <span class="pill o">TEAM LEADER · قائد الفريق</span>
+        <h3 style="font-size: 14.5pt; margin: 1.8mm 0 .4mm; color: #f3f9f6">إسماعيل أحمد</h3>
+        <div class="rrole" style="color: #8ce0c2">Project &amp; Integration Lead</div>
+        <p style="font-size: 7.8pt; color: #a3b6b1; margin-top: 2mm; line-height: 1.65">مسؤول عن نجاح المشروع من الفكرة حتى النشر: توزيع المهام، إزالة العقبات، مراجعة الجودة، واعتماد النسخة النهائية.</p>
+      </div>
+      <div>
+        <ul class="tight" style="color: #e2ece8">
+          <li>قيادة الفريق وتوزيع المهام ومتابعة الجدول الزمني لكل مرحلة.</li>
+          <li>تحديد هدف المشروع ومعايير النجاح (Precision / Recall للفئة الخبيثة) واعتماد بروتوكول التقييم.</li>
+          <li>مراجعة الكود والمنهجية والنتائج ومطابقة كل أرقام الواجهة مع النوتبوك.</li>
+          <li>إدارة التكامل بين وحدات الفريق، النشر على GitHub و GitHub Pages، واعتماد التسليم النهائي.</li>
+        </ul>
+        <div class="rdel" style="border-top-color: #2a3c38; color: #a9bcb7"><b style="color: #8ce0c2">المخرجات:</b> خطة العمل · مراجعة الجودة · مستودع GitHub · رابط GitHub Pages · العرض التقديمي.</div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card rc">
+        <div class="row"><div><h3 style="margin:0">عمر طه</h3><span class="rrole">Data Engineering &amp; Quality</span></div><span class="pill">البيانات</span></div>
+        <ul class="tight" style="margin-top: 2mm">
+          <li>تحميل البيانات من <span class="ltr">data.csv</span> أو <span class="ltr">load_breast_cancer</span> وتوحيد الأعمدة وحذف غير المفيد.</li>
+          <li>تعريف الهدف <span class="ltr">y = 1</span> للخبيث وفحص توازن الفئات (357 / 212).</li>
+          <li>فحوصات الجودة: 569×30 · صفر قيم ناقصة · صفر صفوف مكررة.</li>
+          <li>بناء صفحة Dataset: <span class="ltr">X.head()</span> لكل الأعمدة و<span class="ltr">describe().T</span> والبحث والفلترة وتصدير CSV.</li>
+        </ul>
+        <div class="rdel"><b>المخرجات:</b> مجموعة بيانات موثّقة · جدول الإحصاءات الكامل (30 × 8) · صفحة Dataset وتصديراتها.</div>
+      </div>
+      <div class="card rc">
+        <div class="row"><div><h3 style="margin:0">محمد خفاجي</h3><span class="rrole">EDA &amp; Feature Analysis</span></div><span class="pill">التحليل</span></div>
+        <ul class="tight" style="margin-top: 2mm">
+          <li>حساب Cohen's d لكل خاصية وترتيب أقوى 10 خصائص تفسيرًا للفصل بين الفئتين.</li>
+          <li>إنتاج رسومات Histograms للتوزيعات الشرطية (Benign / Malignant) لأقوى 6 خصائص.</li>
+          <li>حساب RMSD للطبيعية قبل وبعد PowerTransformer (<span class="ltr">0.0478 → 0.0229</span> بانخفاض 52.1%).</li>
+          <li>صياغة استنتاجات التحليل الاستكشافي وعرضها في صفحة Features.</li>
+        </ul>
+        <div class="rdel"><b>المخرجات:</b> جدول Cohen's d (10) · جدول RMSD (6 خصائص + المتوسط العام) · صور Histograms · صفحة Features.</div>
+      </div>
+      <div class="card rc">
+        <div class="row"><div><h3 style="margin:0">محمد السيد</h3><span class="rrole">Naive Bayes Modeling</span></div><span class="pill v">النمذجة</span></div>
+        <ul class="tight" style="margin-top: 2mm">
+          <li>تنفيذ <span class="ltr">GaussianNaiveBayes</span> من الصفر: <span class="ltr">fit</span> · <span class="ltr">evidence</span> · <span class="ltr">log_odds</span> · <span class="ltr">predict_proba</span>.</li>
+          <li>دمج <span class="ltr">PowerTransformer</span> (Yeo-Johnson + StandardScaler) داخل التدريب فقط لمنع التسريب.</li>
+          <li>التحقق من صحة الحسابات ومطابقة الاحتمالات للمعادلات الرياضية.</li>
+          <li>تصدير معاملات النموذج النهائي (λ · μ/σ لكل فئة · priors) لتشغيل المحاكي الحي في المتصفح.</li>
+        </ul>
+        <div class="rdel"><b>المخرجات:</b> كود <span class="ltr">GaussianNaiveBayes</span> · معاملات النموذج النهائي في <span class="ltr">data.js</span> · تطابق تام مع مخرجات النوتبوك.</div>
+      </div>
+      <div class="card rc">
+        <div class="row"><div><h3 style="margin:0">محمد الجاويش</h3><span class="rrole">Validation &amp; Metrics</span></div><span class="pill v">التحقق</span></div>
+        <ul class="tight" style="margin-top: 2mm">
+          <li>تصميم وتنفيذ التقييم المتقاطع: 10 seeds × 5-fold StratifiedKFold.</li>
+          <li>اختيار العتبة بطريقة متداخلة من OOF log-odds على التدريب فقط.</li>
+          <li>تطبيق القواعد الأربعة: <span class="ltr">threshold 0.5</span> · <span class="ltr">best F1</span> · <span class="ltr">recall ≥ 0.90</span> · <span class="ltr">recall ≥ 0.95</span>.</li>
+          <li>تجميع Mean ± Std للـ Precision / Recall / F1 وعدّادات Confusion Matrix لكل قاعدة.</li>
+        </ul>
+        <div class="rdel"><b>المخرجات:</b> جدول النتائج (8 تكوينات) · عدّادات TN/FP/FN/TP لكل قاعدة · صفحة Evaluation ومستكشف المصفوفة.</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>WEGHA CCS · تقرير المشروع وتوزيع الأدوار</span><span>صفحة 11 من 13</span></div>
+</section>
+
+<!-- ======================= PAGE 12 · ROLE CARDS 2 ======================= -->
+<section class="sheet">
+  <div class="inner">
+    <div class="phead">
+      <div class="brandmini"><span class="bm">W</span><span><b>WEGHA CCS</b><small>BREAST CANCER NB WORKSPACE</small></span></div>
+      <span class="ptag">تقرير المشروع · 2026</span>
+    </div>
+    <div class="shead"><span class="snum">10</span><div><h2>بطاقات الأدوار · المعايرة والمنتج والجودة</h2><p class="kick">تفصيل مهام كل عضو ومخرجاته المرتبطة · (2 من 2)</p></div></div>
+
+    <div class="grid g2">
+      <div class="card rc">
+        <div class="row"><div><h3 style="margin:0">محمد وجدي</h3><span class="rrole">Calibration &amp; Cost Analysis</span></div><span class="pill y">المعايرة</span></div>
+        <ul class="tight" style="margin-top: 2mm">
+          <li>معايرة Platt scaling عبر <span class="ltr">LogisticRegression</span> على <span class="ltr">log-odds</span> — تُلائَم داخل التدريب فقط.</li>
+          <li>حساب <span class="ltr">ROC-AUC</span> و<span class="ltr">PR-AUC</span> و<span class="ltr">Brier Score</span> خام ومعاير للنموذجين ومقارنة قدرة الترتيب وجودة الاحتمالات.</li>
+          <li>جدول القرار حسب التكلفة: عتبة بايز <span class="ltr">1/(1+r)</span> لقيم <span class="ltr">r = 1, 3, 5, 10</span> مع FN / FP / Precision / Recall / Cost.</li>
+          <li>إنتاج شكل PR &amp; Calibration وشرح قراءته وصفحة Insights.</li>
+        </ul>
+        <div class="rdel"><b>المخرجات:</b> جدول التمييز والمعايرة (ROC-AUC · PR-AUC · Brier) · جدول التكلفة (4 قواعد) · صورة PR &amp; Calibration · صفحة Insights.</div>
+      </div>
+
+      <div class="card rc">
+        <div class="row"><div><h3 style="margin:0">محمد أحمد</h3><span class="rrole">Benchmarking &amp; Case Study</span></div><span class="pill v">المقارنة</span></div>
+        <ul class="tight" style="margin-top: 2mm">
+          <li>مقارنة <span class="ltr">NB / NB + power</span> مع <span class="ltr">Logistic Regression</span> و<span class="ltr">SVM (RBF)</span> على نفس الطيّات وبالعتبة 0.5.</li>
+          <li>اعتماد النموذج النهائي <span class="ltr">GaussianNaiveBayes(power=True)</span> وتدريبه على كامل البيانات (للعرض والتفسير فقط).</li>
+          <li>تحليل الحالة 385 (الأقرب لحد القرار): <span class="ltr">log-odds = 0.2593</span> و<span class="ltr">P(malignant) = 0.564</span> وأقوى 10 مساهمات في القرار.</li>
+          <li>تفسير الأدلة: الموجب يدفع نحو الخبيث والسالب نحو الحميد، وإنتاج شكل Case Evidence وصفحة Assessment.</li>
+        </ul>
+        <div class="rdel"><b>المخرجات:</b> جدول المقارنة (4 نماذج) · بطاقة النموذج النهائي ومعاملاته · جدول Evidence للحالة 385 · صورة Case Evidence · صفحة Assessment.</div>
+      </div>
+
+      <div class="card rc">
+        <div class="row"><div><h3 style="margin:0">فارس أحمد</h3><span class="rrole">Frontend &amp; Visualization</span></div><span class="pill">الواجهة</span></div>
+        <ul class="tight" style="margin-top: 2mm">
+          <li>تنفيذ الواجهة الداكنة: القائمة الجانبية · بطاقات KPI · اللوحات · الـ Lightbox · الـ Toast · تصميم مستوحى من Cardioscope.</li>
+          <li>الرسوم التفاعلية (SVG) وتوصيف الصفحات الثمانية وربطها بالمخرجات.</li>
+          <li>محاكي النموذج الحي: 30 مُدخلًا ← <span class="ltr">evidence</span> لكل خاصية ← <span class="ltr">log-odds</span> ← الاحتمال، لحظيًا داخل المتصفح.</li>
+          <li>التجاوب مع الشاشات (<span class="ltr">&lt; 650px</span>) · hash routing <span class="ltr">#dashboard…</span> · دعم <span class="ltr">prefers-reduced-motion</span>.</li>
+        </ul>
+        <div class="rdel"><b>المخرجات:</b> <span class="ltr">index.html</span> · <span class="ltr">styles.css</span> · <span class="ltr">app.js</span> · الرسوم التفاعلية · صفحات Dataset / Features / Evaluation / Insights / Assessment · عرض تقديمي ويب.</div>
+      </div>
+
+      <div class="card rc">
+        <div class="row"><div><h3 style="margin:0">عمر الفقي</h3><span class="rrole">QA, Reports &amp; Documentation</span></div><span class="pill o">الجودة والتوثيق</span></div>
+        <ul class="tight" style="margin-top: 2mm">
+          <li>اختبار كل الصفحات والأزرار والفلاتر والبحث والـ Lightbox ومطابقة كل رقم مع النوتبوك.</li>
+          <li>توليد 9 ملفات CSV والتقرير المطبوع الشامل (9 جداول) وصفحة Reports.</li>
+          <li>تنضيف النوتبوك من الكومنتات: 29 خلية (14 كود + 15 شرح) والتحقق من تطابق الـ tokens وسلامة الترجمة.</li>
+          <li>كتابة <span class="ltr">README.md</span> وتوثيق الصفحات وفحص الروابط والأصول بعد النشر على GitHub Pages.</li>
+        </ul>
+        <div class="rdel"><b>المخرجات:</b> تقرير اختبار (QA) · 9 ملفات CSV · تقرير مطبوع · <span class="ltr">wegha_ccs_notebook.ipynb</span> النظيف · <span class="ltr">README.md</span>.</div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top: 3.4mm"><b>كيف يتكامل العمل؟</b> مخرجات كل عضو تُسلَّم إلى القائد للمراجعة والاعتماد قبل دمجها في المنتج. النموذج (محمد السيد) يُقيَّم ببروتوكول (محمد الجاويش)، ثم يُعاير ويُحلَّل تكلفته (محمد وجدي)، ثم يُقارن ويُفسَّر (محمد أحمد)، ويُحوَّل كله إلى واجهة حيّة (فارس أحمد)، ثم يُختبر ويُوثَّق (عمر الفقي) وينشر (إسماعيل أحمد).</div>
+  </div>
+  <div class="foot"><span>WEGHA CCS · تقرير المشروع وتوزيع الأدوار</span><span>صفحة 12 من 13</span></div>
+</section>
+
+<!-- ======================= PAGE 13 · PLAN + ACCEPTANCE ======================= -->
+<section class="sheet">
+  <div class="inner">
+    <div class="phead">
+      <div class="brandmini"><span class="bm">W</span><span><b>WEGHA CCS</b><small>BREAST CANCER NB WORKSPACE</small></span></div>
+      <span class="ptag">تقرير المشروع · 2026</span>
+    </div>
+    <div class="shead"><span class="snum">11</span><div><h2>خطة التنفيذ ومعايير القبول والخلاصة</h2><p class="kick">خمس مراحل متسلسلة · بوابة قبول لكل مرحلة · روابط التسليم النهائي</p></div></div>
+
+    <h3 class="sec">المراحل وبوابات القبول</h3>
+    <div class="tw" style="margin-bottom: 3mm">
+      <table class="tbl compact">
+        <thead><tr><th class="c" style="width: 6%">#</th><th style="width: 17%">المرحلة</th><th style="width: 20%">المسؤولون</th><th>المخرجات</th><th style="width: 26%">بوابة القبول</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="c"><b>1</b></td><td><b>البيانات والتحليل الاستكشافي</b></td><td>عمر طه · محمد خفاجي</td><td>تحميل البيانات وتجهيز <span class="ltr">X, y</span> · فحوصات الجودة · جدول <span class="ltr">describe()</span> · Cohen's d · RMSD · Histograms</td><td><div class="ltr" style="text-align:right">569×30 · 0 missing · 0 duplicates</div><div>أرقام مطابقة للنوتبوك</div></td>
+          </tr>
+          <tr>
+            <td class="c"><b>2</b></td><td><b>النمذجة والتقييم المتقاطع</b></td><td>محمد السيد · محمد الجاويش</td><td><span class="ltr">GaussianNaiveBayes</span> من الصفر · NB / NB + power · بروتوكول 10×5 · القواعد الأربعة · Confusion counts</td><td>عتبة تُختار من OOF داخل التدريب فقط · جدول 8 تكوينات Mean ± Std</td>
+          </tr>
+          <tr>
+            <td class="c"><b>3</b></td><td><b>المعايرة والمقارنة والتفسير</b></td><td>محمد وجدي · محمد أحمد</td><td>Platt · ROC-AUC / PR-AUC / Brier · جدول التكلفة · مقارنة LR و SVM · النموذج النهائي · الحالة 385</td><td>Brier 0.0411 · P(malignant) = 0.564 للحالة 385 · تفسير أقوى 10 خصائص</td>
+          </tr>
+          <tr>
+            <td class="c"><b>4</b></td><td><b>المنتج الرقمي</b></td><td>فارس أحمد</td><td>8 صفحات تفاعلية · رسوم SVG · Lightbox · محاكي حي · تجاوب موبايل · hash routing</td><td>0 أخطاء Console · يعمل محليًا بدون إنترنت · المحاكي يعطي 0.564</td>
+          </tr>
+          <tr class="rowlead">
+            <td class="c"><b>5</b></td><td><b>الجودة والتوثيق والنشر</b></td><td>عمر الفقي · إسماعيل أحمد</td><td>QA شامل · 9 CSV · تقرير مطبوع · نوتبوك نظيف · README · GitHub + GitHub Pages</td><td>كل الصفحات والأصول ترجع 200 · النوتبوك 29 خلية / 0 comments</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid g2" style="grid-template-columns: 1.12fr 1fr; margin-bottom: 3mm">
+      <div>
+        <h3 class="sec">معايير القبول النهائية (Checklist)</h3>
+        <ul class="tight">
+          <li><b>دقة الأرقام:</b> كل قيمة في الواجهة مطابقة حرفيًا لمخرجات النوتبوك — 569 عينة · 30 خاصية · 357/212 · 0.960 · 0.951 · 0.931 · 0.9867 · 0.564.</li>
+          <li><b>سلامة المنهج:</b> لا تسريب — المحوّل والمعايرة والعتبة تُلائَم داخل التدريب فقط، والتقييم عبر 10 seeds × 5-fold StratifiedKFold.</li>
+          <li><b>الشفافية:</b> كل قرار قابل للتفسير خاصيةً خاصية عبر <span class="ltr">evidence</span> و<span class="ltr">log-odds</span> وبمعاملات نموذج مُصدَّرة فعليًا.</li>
+          <li><b>المنتج:</b> 8 صفحات تفاعلية تعمل محليًا وبدون إنترنت، متجاوبة مع الموبايل، وبدون أخطاء في الـ Console.</li>
+          <li><b>النوتبوك:</b> نسخة كاملة قابلة للتحميل من الواجهة — 29 خلية (14 كود + 15 شرح) منزوعة الكومنتات ومُتحقَّق من تطابق الـ tokens.</li>
+          <li><b>النشر:</b> مستودع عام <span class="ltr">IABAI-2005/wegha-ccs</span> ورابط عام يعمل: <span class="ltr">iabai-2005.github.io/wegha-ccs</span>.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sec">التسليم النهائي</h3>
+        <div class="stack">
+          <div class="card mint" style="padding: 2.6mm 3.2mm">
+            <h3 style="font-size: 9pt; margin-bottom: 1mm">الموقع العام · Live Demo</h3>
+            <p style="font-size: 8pt" class="ltr"><b>https://iabai-2005.github.io/wegha-ccs/</b></p>
+          </div>
+          <div class="card" style="padding: 2.6mm 3.2mm">
+            <h3 style="font-size: 9pt; margin-bottom: 1mm">الكود المصدري · Repository</h3>
+            <p style="font-size: 8pt" class="ltr"><b>https://github.com/IABAI-2005/wegha-ccs</b></p>
+          </div>
+          <div class="card violet" style="padding: 2.6mm 3.2mm">
+            <h3 style="font-size: 9pt; margin-bottom: 1mm">ملفات التسليم</h3>
+            <p style="font-size: 7.9pt">واجهة الويب (<span class="ltr">index.html</span> + <span class="ltr">styles.css</span> + <span class="ltr">app.js</span> + <span class="ltr">data.js</span>) · النوتبوك النظيف · التقرير المطبوع · العرض التقديمي على الويب · <span class="ltr">README.md</span>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card dark" style="padding: 3.4mm 4mm; display: grid; grid-template-columns: 1.3fr 1fr; gap: 4mm; align-items: center; margin-top: auto">
+      <div>
+        <h3 style="margin-bottom: 1.2mm; font-size: 10pt">WEGHA CCS — من دفتر واحد إلى مساحة عمل كاملة</h3>
+        <p style="font-size: 8pt; color: #b8c7c3; margin: 0">تقرير المشروع وتوزيع الأدوار · فريق من 9 أعضاء بقيادة <b style="color:#8ce0c2">إسماعيل أحمد</b> · ديسمبر 2026 · نسخة 1.0 · تقرير تعليمي لا يُستخدم لاتخاذ قرارات علاجية.</p>
+      </div>
+      <div>
+        <div style="font-size: 7pt; letter-spacing: .8mm; color: #7fc9b0; margin-bottom: 1.4mm">اعتماد قائد الفريق</div>
+        <div style="border-bottom: .3mm solid #3b5a53; height: 6mm"></div>
+        <div style="display: flex; justify-content: space-between; font-size: 7.4pt; color: #cfe0db; margin-top: 1.2mm"><span>إسماعيل أحمد</span><span class="muted" style="color:#8fa39e">Team Leader</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>WEGHA CCS · تقرير المشروع وتوزيع الأدوار</span><span>صفحة 13 من 13</span></div>
+</section>
+
+</body>
+</html>
