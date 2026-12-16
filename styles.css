@@ -17,8 +17,10 @@ aside{background:#101516;border:1px solid #202829;border-radius:22px;padding:17p
 .brand small{display:block;color:#748181;font-size:7.5px;letter-spacing:.9px;margin-top:3px}
 .navlabel{font-size:8.5px;letter-spacing:1.5px;color:#667374;text-transform:uppercase;padding:12px 9px 6px}
 .nav{text-decoration:none;border:0;background:transparent;color:#8b9898;width:100%;padding:10px 9px;border-radius:9px;display:flex;align-items:center;gap:9px;text-align:left;font:inherit;font-size:11.5px;cursor:pointer;margin:2px 0;transition:.18s;position:relative}
-.nav.navfile{background:#16261f;border:1px solid #2b4a3d;color:#8fe0c3}
+.nav.navfile{background:#16261f;border:1px solid #2b4a3d;color:#8fe0c3;font-size:10.5px;gap:6px;padding:10px 8px;white-space:nowrap}
 .nav.navfile:hover{background:#1d3329;border-color:#3f7a63;color:#c4f5e3}
+.nav.navfile .ico{width:13px;font-size:13px}
+.nav.navfile .pill{margin-left:auto;padding:2px 5px;font-size:8px}
 .pill.pill-mint{background:#21463a;color:#9ce8cf}
 .nav:hover{background:#192222;color:#d9e7e0}
 .nav.active{background:#19372f;color:#79d9b6}
@@ -267,6 +269,11 @@ td .star{color:var(--yellow);font-size:9px;margin-left:3px}
 #mainFooter{display:none}
 
 /* ---------- responsive ---------- */
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
 @media(max-width:1050px){
   .statstrip{grid-template-columns:repeat(3,minmax(0,1fr))}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
