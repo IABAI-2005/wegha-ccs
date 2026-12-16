@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WEGHA CCS | Breast Cancer NB Workspace</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell"><div class="app">
+
+<aside>
+  <div class="brand"><div class="brandmark">W</div><div><strong>WEGHA CCS</strong><small>BREAST CANCER INTELLIGENCE</small></div></div>
+  <div class="navlabel">Workspace</div>
+  <nav>
+    <button class="nav active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button class="nav" data-page="dataset"><span class="ico">▤</span>Dataset <span class="pill" id="navSamples">569</span></button>
+    <button class="nav" data-page="features"><span class="ico">◫</span>Features</button>
+    <button class="nav" data-page="evaluation"><span class="ico">◉</span>Evaluation</button>
+    <button class="nav" data-page="insights"><span class="ico">⌁</span>Insights</button>
+    <button class="nav" data-page="assessment"><span class="ico">✚</span>Assessment</button>
+    <button class="nav" data-page="reports"><span class="ico">▥</span>Reports</button>
+  </nav>
+  <div class="navlabel">System</div>
+  <nav><button class="nav" data-page="settings"><span class="ico">⚙</span>Settings</button></nav>
+  <div class="navlabel">Resources</div>
+  <nav>
+    <a class="nav navfile" id="downloadNotebook" href="assets/wegha_ccs_notebook.ipynb" download="WEGHA_CCS_BreastCancer_NaiveBayes_clean.ipynb" title="Download the full notebook as an .ipynb file — all cells, code comments removed">
+      <span class="ico">⤓</span>Download notebook <span class="pill pill-mint">.ipynb</span>
+    </a>
+  </nav>
+  <div class="profile"><div class="avatar">NB</div><div><b>Notebook-linked</b><small>BreastCancer_NaiveBayes</small></div></div>
+</aside>
+
+<main>
+  <header class="topbar">
+    <div class="greeting">
+      <h1 id="greeting"><span id="greetPrefix">Good evening</span>, <span id="wsName">WEGHA CCS</span> <span style="color:#e5c66e">✦</span><span class="live"><i></i> NOTEBOOK-LINKED WORKSPACE</span></h1>
+      <p>Breast Cancer Wisconsin (Diagnostic) &nbsp;/&nbsp; Naive Bayes outputs &nbsp;/&nbsp; <span id="today"></span></p>
+    </div>
+    <div class="topactions">
+      <input class="search" id="globalSearch" placeholder="⌕  Search dataset features..." autocomplete="off">
+      <button class="iconbtn" id="exportTop" title="Export dataset statistics (CSV)">⇩</button>
+    </div>
+  </header>
+
+  <!-- ================= DASHBOARD ================= -->
+  <section class="page active" id="page-dashboard">
+    <div class="grid kpis">
+      <div class="panel kpi" style="--accent:var(--mint)">
+        <div class="kpitop">Dataset samples <span class="kpiicon">▤</span></div>
+        <div class="kpivalue" id="kpSamples">569</div>
+        <div class="kpifoot" id="kpSamplesFoot">● 357 benign · 212 malignant</div>
+      </div>
+      <div class="panel kpi" style="--accent:var(--orange)">
+        <div class="kpitop">Best precision <span class="kpiicon">◎</span></div>
+        <div class="kpivalue" id="kpPrecision">96.0%</div>
+        <div class="kpifoot" id="kpPrecisionFoot">● NB + power · recall ≥ 0.90</div>
+      </div>
+      <div class="panel kpi" style="--accent:var(--yellow)">
+        <div class="kpitop">Best recall <span class="kpiicon">✳</span></div>
+        <div class="kpivalue" id="kpRecall">95.1%</div>
+        <div class="kpifoot" id="kpRecallFoot">● NB · recall ≥ 0.95</div>
+      </div>
+      <div class="panel kpi" style="--accent:var(--violet)">
+        <div class="kpitop">Best F1-score <span class="kpiicon">◈</span></div>
+        <div class="kpivalue" id="kpF1">93.1%</div>
+        <div class="kpifoot" id="kpF1Foot">● NB + power · threshold 0.5</div>
+      </div>
+    </div>
+
+    <div class="grid two">
+      <div class="panel chartpanel">
+        <div class="panelhead">
+          <div><div class="ptitle">Model metrics overview</div><div class="psub">Repeated CV · 10 seeds × 5-fold · mean values</div></div>
+          <div class="toolbar"><select id="dashModel" class="select" aria-label="Model for chart"></select><button class="btn small" data-goto="evaluation">Open evaluation ↗</button></div>
+        </div>
+        <div id="dashChartWrap"></div>
+        <div class="legend">
+          <span><i style="background:#58c9a7"></i>Precision</span>
+          <span><i style="background:#ed8954"></i>Recall</span>
+          <span><i style="background:#ae98ee"></i>F1</span>
+          <span><i class="refdot"></i><span id="refLegend">90% reference</span></span>
+        </div>
+      </div>
+
+      <div class="panel chartpanel">
+        <div class="panelhead">
+          <div><div class="ptitle">Class distribution</div><div class="psub">Breast Cancer Wisconsin (Diagnostic) · 569 samples</div></div>
+          <button class="btn small" data-goto="dataset">View dataset ↗</button>
+        </div>
+        <div class="donutrow">
+          <div class="donut" id="classDonut"><div class="donutcenter"><b id="donutCenter">569</b><small>samples</small></div></div>
+          <div class="key">
+            <div class="keyitem"><i style="background:var(--mint)"></i>Benign <b id="benignKey">357</b><span class="ksep">·</span><span id="benignPct">62.7%</span></div>
+            <div class="keyitem"><i style="background:var(--red)"></i>Malignant <b id="malKey">212</b><span class="ksep">·</span><span id="malPct">37.3%</span></div>
+          </div>
+        </div>
+        <div class="insight" id="classInsight"></div>
+      </div>
+    </div>
+
+    <div class="panel chartpanel">
+      <div class="panelhead">
+        <div><div class="ptitle">Notebook output map</div><div class="psub">Every number in this workspace is linked to a source output in the notebook</div></div>
+        <span class="src">BreastCancer_NaiveBayes.ipynb</span>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>SECTION</th><th>OUTPUT</th><th>RESULT TAKEN FROM NOTEBOOK</th><th>SOURCE</th><th>OPEN</th></tr></thead>
+          <tbody id="outputMapRows"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="footer">WEGHA CCS · NOTEBOOK-LINKED PROTOTYPE · NOT FOR CLINICAL DECISION-MAKING</div>
+  </section>
+
+  <!-- ================= DATASET ================= -->
+  <section class="page" id="page-dataset">
+    <div class="pagehead">
+      <div><h2>Dataset</h2><p>Breast Cancer Wisconsin (Diagnostic) — 569 samples × 30 features, loaded exactly as in notebook §2–§3.</p></div>
+      <span class="status low">SOURCE · data.csv / sklearn.datasets</span>
+    </div>
+
+    <div class="statstrip">
+      <div class="panel stat"><small>Samples</small><b id="statSamples">569</b><span>rows</span></div>
+      <div class="panel stat"><small>Features</small><b id="statFeatures">30</b><span>columns</span></div>
+      <div class="panel stat"><small>Malignant (class 1)</small><b id="statMalignant" style="color:var(--red)">212</b><span id="statMalignantPct">37.3%</span></div>
+      <div class="panel stat"><small>Benign (class 0)</small><b id="statBenign" style="color:var(--mint)">357</b><span id="statBenignPct">62.7%</span></div>
+      <div class="panel stat"><small>Missing cells</small><b id="statMissing">0</b><span>in the matrix</span></div>
+      <div class="panel stat"><small>Duplicate rows</small><b id="statDuplicates">0</b><span>in X</span></div>
+    </div>
+
+    <div class="panel chartpanel">
+      <div class="panelhead">
+        <div><div class="ptitle">X.head() · first 5 rows <span class="src">notebook §2</span></div><div class="psub">All 30 feature columns are shown (the notebook's pandas HTML view truncates the middle columns with “…”) · scroll the table sideways to see every column →</div></div>
+      </div>
+      <div class="toolbar" style="margin-bottom:12px">
+        <input id="datasetSearch" placeholder="Filter features or columns (e.g. worst, radius, error)...">
+        <select id="groupFilter" class="select">
+          <option value="all">All feature groups</option>
+          <option value="mean">Mean features</option>
+          <option value="error">Error features</option>
+          <option value="worst">Worst features</option>
+        </select>
+        <span class="toolbar-meta" id="datasetFilterMeta"></span>
+        <span class="toolbar-grow"></span>
+        <button class="btn small" id="exportPreview">Export preview CSV ↓</button>
+        <button class="btn small" id="exportStats">Export statistics CSV ↓</button>
+      </div>
+      <div class="tablewrap"><table class="numtable" id="headTable"></table></div>
+      <div class="empty" id="headEmpty" hidden>No feature columns match your filter.</div>
+    </div>
+
+    <div class="panel chartpanel" style="margin-top:10px">
+      <div class="panelhead">
+        <div><div class="ptitle">X.describe().T · descriptive statistics <span class="src">notebook §3</span></div><div class="psub">Rounded to 3 decimals, matching the notebook output</div></div>
+      </div>
+      <div class="tablewrap tall"><table class="numtable" id="describeTable"></table></div>
+      <div class="empty" id="statsEmpty" hidden>No features match your filter.</div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="page" id="page-features">
+    <div class="pagehead">
+      <div><h2>Feature analysis</h2><p>Univariate class separation (Cohen's d) and normality before / after the power transform — notebook §4–§5.</p></div>
+      <span class="status low">EDA · EXPLORATION ONLY</span>
+    </div>
+
+    <div class="grid two">
+      <div class="panel chartpanel">
+        <div class="panelhead">
+          <div><div class="ptitle">Univariate separation · Cohen's d <span class="src">notebook §4</span></div><div class="psub">Top 10 of 30 features · malignant vs benign · positive = higher in malignant</div></div>
+        </div>
+        <div class="hbar-list" id="cohenBars"></div>
+        <div class="insight" id="cohenInsight" style="margin-top:12px"></div>
+      </div>
+
+      <div class="panel chartpanel">
+        <div class="panelhead">
+          <div><div class="ptitle">Normality check · mean RMSD <span class="src">notebook §5</span></div><div class="psub">Lower = closer to a normal distribution · averaged over both classes</div></div>
+        </div>
+        <div class="metric-tiles three-col" id="rmsdTiles"></div>
+        <div class="tablewrap" style="margin-top:12px">
+          <table class="numtable compact">
+            <thead><tr><th>FEATURE (TOP 6)</th><th>RAW</th><th>POWER</th><th>CHANGE</th></tr></thead>
+            <tbody id="rmsdTable"></tbody>
+          </table>
+        </div>
+        <div class="insight" id="rmsdInsight" style="margin-top:11px"></div>
+      </div>
+    </div>
+
+    <div class="panel chartpanel" style="margin-top:10px">
+      <div class="panelhead">
+        <div><div class="ptitle">Class-conditional histograms · top 6 features</div><div class="psub">Notebook figure §4 · benign vs malignant density · click to enlarge</div></div>
+      </div>
+      <div class="figure-frame">
+        <img class="zoomable" src="assets/fig_histograms.png" alt="Histograms of the top 6 features by Cohen's d for benign and malignant classes" data-title="Class-conditional histograms · top 6 features" data-caption="Notebook §4 output — histograms for the six strongest features by |Cohen's d|: worst concave points, worst perimeter, mean concave points, worst radius, mean perimeter, mean radius.">
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EVALUATION ================= -->
+  <section class="page" id="page-evaluation">
+    <div class="pagehead">
+      <div><h2>Model evaluation</h2><p>Repeated nested CV results (10 seeds × 5-fold), confusion matrices and cost-based decisions — notebook §7, §8, §10, §12.</p></div>
+      <span class="status medium">POSITIVE CLASS = MALIGNANT</span>
+    </div>
+
+    <div class="panel chartpanel">
+      <div class="panelhead">
+        <div><div class="ptitle">Repeated nested CV results <span class="src">notebook §8</span></div><div class="psub">Mean ± std across 10 repetitions · threshold selected on inner-CV out-of-fold log-odds (training only)</div></div>
+        <div class="toolbar">
+          <select id="evalModel" class="select" aria-label="Model"></select>
+          <select id="evalRule" class="select" aria-label="Decision rule"></select>
+        </div>
+      </div>
+      <div class="metric-tiles three-col" id="evalTiles"></div>
+      <div class="tablewrap" style="margin-top:12px">
+        <table>
+          <thead><tr><th>MODEL</th><th>DECISION RULE</th><th>PRECISION</th><th>RECALL</th><th>F1-SCORE</th></tr></thead>
+          <tbody id="resultsTable"></tbody>
+        </table>
+      </div>
+      <p class="psub" style="margin:10px 2px 0">Values copied from notebook output §8. Click any row to inspect that configuration above.</p>
+    </div>
+
+    <div class="grid two" style="margin-top:10px">
+      <div class="panel chartpanel">
+        <div class="panelhead">
+          <div><div class="ptitle">Confusion matrix explorer <span class="src">§10 · first repetition</span></div><div class="psub">NB + power · seed 0 out-of-fold predictions</div></div>
+          <select id="cmRule" class="select" aria-label="Decision rule for confusion matrix"></select>
+        </div>
+        <div class="matrix" id="cmMatrix"></div>
+        <div class="mini-metrics" id="cmDerived"></div>
+        <div class="insight" style="margin-top:10px">Cell counts are identical to the notebook's confusion-matrix figure for the first repetition. Accuracy, specificity and the cell layout below are derived from those four counts.</div>
+      </div>
+
+      <div class="panel chartpanel">
+        <div class="panelhead">
+          <div><div class="ptitle">Decision by error cost <span class="src">notebook §12</span></div><div class="psub">r = cost of a false negative relative to a false positive · Platt-calibrated probabilities</div></div>
+        </div>
+        <div class="tablewrap">
+          <table class="numtable compact">
+            <thead><tr><th>r</th><th>THRESHOLD</th><th>FN</th><th>FP</th><th>PRECISION</th><th>RECALL</th><th>COST</th></tr></thead>
+            <tbody id="costTable"></tbody>
+          </table>
+        </div>
+        <div class="insight" style="margin-top:10px">Bayes threshold = 1 / (1 + r). Higher r trades precision for recall: at r = 10 the calibrated model catches 207 of 212 malignant cases (recall 0.976) but raises false positives to 59 (cost 109), versus cost 32 at r = 1.</div>
+      </div>
+    </div>
+
+    <div class="panel chartpanel" style="margin-top:10px">
+      <div class="panelhead">
+        <div><div class="ptitle">Confusion matrices · all four decision rules</div><div class="psub">Notebook figure §10 · NB + power · first repetition · click to enlarge</div></div>
+      </div>
+      <div class="figure-frame">
+        <img class="zoomable" src="assets/fig_confusion_matrices.png" alt="Four confusion matrices for NB plus power on the first repetition" data-title="Confusion matrices · NB + power · first repetition" data-caption="Notebook §10 output — confusion matrices for the four decision rules (threshold 0.5, best F1, recall ≥ 0.90, recall ≥ 0.95) on the first repetition.">
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INSIGHTS ================= -->
+  <section class="page" id="page-insights">
+    <div class="pagehead">
+      <div><h2>Model insights</h2><p>Discrimination, calibration, and comparison against alternative models — notebook §9, §11, §13.</p></div>
+      <span class="status low">MEAN OVER 10 REPETITIONS</span>
+    </div>
+
+    <div class="grid two">
+      <div class="panel chartpanel">
+        <div class="panelhead">
+          <div><div class="ptitle">Discrimination &amp; calibration <span class="src">notebook §9</span></div><div class="psub">ROC-AUC, PR-AUC and Brier score (lower Brier is better)</div></div>
+        </div>
+        <div class="tablewrap">
+          <table class="numtable">
+            <thead><tr><th>MODEL</th><th>ROC-AUC</th><th>PR-AUC</th><th>BRIER RAW</th><th>BRIER CALIBRATED</th></tr></thead>
+            <tbody id="curvesTable"></tbody>
+          </table>
+        </div>
+        <div class="insight" id="curvesInsight" style="margin-top:11px"></div>
+      </div>
+
+      <div class="panel chartpanel">
+        <div class="panelhead">
+          <div><div class="ptitle">Model comparison <span class="src">notebook §13</span></div><div class="psub">Same folds · default threshold · LR &amp; SVM use StandardScaler</div></div>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>MODEL</th><th>PRECISION</th><th>RECALL</th><th>F1-SCORE</th></tr></thead>
+            <tbody id="comparisonTable"></tbody>
+          </table>
+        </div>
+        <div class="insight" id="comparisonInsight" style="margin-top:11px"></div>
+      </div>
+    </div>
+
+    <div class="panel chartpanel" style="margin-top:10px">
+      <div class="panelhead">
+        <div><div class="ptitle">Precision–Recall &amp; calibration curves</div><div class="psub">Notebook figure §11 · first repetition · click to enlarge</div></div>
+      </div>
+      <div class="figure-frame">
+        <img class="zoomable" src="assets/fig_pr_calibration.png" alt="Precision-recall curve and Platt calibration plot for NB and NB plus power" data-title="Precision–Recall &amp; calibration (Platt)" data-caption="Notebook §11 output — Precision-Recall curve (left) and calibration curve after Platt scaling (right) for NB and NB + power on the first repetition.">
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ASSESSMENT ================= -->
+  <section class="page" id="page-assessment">
+    <div class="pagehead">
+      <div><h2>Case assessment</h2><p>Live replay of the notebook's final model: Gaussian Naive Bayes + power transform, fitted on the full dataset — notebook §6, §14.</p></div>
+      <span class="status medium">LIVE MODEL REPLAY · UNCALIBRATED</span>
+    </div>
+
+    <div class="grid two assessment-grid">
+      <div class="panel formpanel">
+        <div class="panelhead">
+          <div><div class="ptitle">Feature values · 30 inputs</div><div class="psub">Edit any value — the probability and evidence bars update instantly.</div></div>
+        </div>
+        <div class="toolbar" style="margin-bottom:12px">
+          <button class="btn small primary" id="loadCase" type="button">Load notebook case 385</button>
+          <button class="btn small" id="loadMeans" type="button">Dataset feature means</button>
+        </div>
+        <div id="assessmentInputs"></div>
+      </div>
+
+      <div class="panel formpanel">
+        <div class="ptitle">Model output</div>
+        <div class="psub" style="margin:4px 0 12px">Uncalibrated probability computed in your browser from the exported final-model parameters</div>
+        <div id="assessmentResult" class="resultbox"></div>
+        <div class="ptitle" style="margin:15px 0 8px">Top 10 evidence contributions <span class="src">log-odds</span></div>
+        <div class="ev-list" id="evidenceList"></div>
+        <div class="insight" id="assessmentNote" style="margin-top:12px"></div>
+      </div>
+    </div>
+
+    <div class="panel chartpanel">
+      <div class="panelhead">
+        <div><div class="ptitle">Notebook figure · case 385 feature evidence</div><div class="psub">Notebook §14 · true: malignant · P(malignant) = 0.564 (uncalibrated) · click to enlarge</div></div>
+      </div>
+      <div class="figure-frame">
+        <img class="zoomable fit" src="assets/fig_case_evidence.png" alt="Top 10 feature evidence contributions for case 385" data-title="Case 385 · top 10 feature evidence" data-caption="Notebook §14 output — evidence (log-odds) of the 10 most influential features for case 385. Positive bars push toward malignant; negative bars push toward benign.">
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REPORTS ================= -->
+  <section class="page" id="page-reports">
+    <div class="pagehead">
+      <div><h2>Reports</h2><p>Download the notebook outputs as CSV or print a full workspace summary.</p></div>
+      <span class="status low">OFFLINE · GENERATED IN YOUR BROWSER</span>
+    </div>
+
+    <div class="grid three">
+      <div class="panel formpanel">
+        <div class="kpiicon" style="--accent:var(--mint)">▤</div>
+        <h3>Repeated CV results</h3>
+        <p class="psub">8 configurations (NB / NB + power × 4 rules) with mean and std for Precision, Recall and F1.</p>
+        <button class="btn primary" id="downloadResults" type="button">Download CSV ↓</button>
+      </div>
+      <div class="panel formpanel">
+        <div class="kpiicon" style="--accent:var(--orange)">▦</div>
+        <h3>Dataset report</h3>
+        <p class="psub">Descriptive statistics for all 30 features (count, mean, std, min, quartiles, max).</p>
+        <button class="btn primary" id="downloadDataset" type="button">Download CSV ↓</button>
+      </div>
+      <div class="panel formpanel">
+        <div class="kpiicon" style="--accent:var(--violet)">▥</div>
+        <h3>Workspace summary</h3>
+        <p class="psub">Printable report containing every notebook output: dataset, features, metrics, curves, comparison and case study.</p>
+        <button class="btn primary" id="printReport" type="button">Print / Save PDF ↗</button>
+      </div>
+    </div>
+
+    <div class="panel chartpanel" style="margin-top:10px">
+      <div class="panelhead">
+        <div><div class="ptitle">More CSV downloads</div><div class="psub">Individual notebook tables for spreadsheets</div></div>
+      </div>
+      <div class="toolbar">
+        <button class="btn small" id="dlCurves" type="button">Ranking &amp; calibration CSV ↓</button>
+        <button class="btn small" id="dlCost" type="button">Cost decisions CSV ↓</button>
+        <button class="btn small" id="dlComparison" type="button">Model comparison CSV ↓</button>
+        <button class="btn small" id="dlCohen" type="button">Cohen's d CSV ↓</button>
+        <button class="btn small" id="dlRmsd" type="button">RMSD table CSV ↓</button>
+        <button class="btn small" id="dlConfusion" type="button">Confusion counts CSV ↓</button>
+        <button class="btn small" id="dlPreview" type="button">Data preview CSV ↓</button>
+      </div>
+      <div class="notice" style="margin-top:13px">All values are taken from the outputs of <b>BreastCancer_NaiveBayes.ipynb</b>. Derived fields (confusion-matrix counts per rule, accuracy/specificity, live case probabilities) come from re-running the notebook's exact pipeline. This is a research/educational workspace, not a validated clinical tool.</div>
+    </div>
+  </section>
+
+  <!-- ================= SETTINGS ================= -->
+  <section class="page" id="page-settings">
+    <div class="pagehead">
+      <div><h2>Settings</h2><p>Local preferences for this notebook-linked workspace.</p></div>
+    </div>
+    <div class="panel formpanel" style="max-width:680px">
+      <div class="fgroup">
+        <div class="field"><label for="workspaceName">Workspace name</label><input id="workspaceName" type="text" maxlength="40"></div>
+        <div class="field"><label for="targetLine">Chart reference line (%)</label><input id="targetLine" type="number" min="50" max="100" step="1"></div>
+      </div>
+      <div class="toolbar" style="margin-top:15px">
+        <button class="btn primary" id="saveSettings" type="button">Save settings</button>
+        <button class="btn" id="resetSettings" type="button">Restore defaults</button>
+      </div>
+      <div class="insight" style="margin-top:14px">The reference line is the dashed target shown on the dashboard metrics chart. Settings are stored in this browser only.</div>
+      <table style="margin-top:14px">
+        <tbody>
+          <tr><td class="muted">Notebook source</td><td>BreastCancer_NaiveBayes.ipynb</td></tr>
+          <tr><td class="muted">Positive class</td><td>malignant (1) · benign (0)</td></tr>
+          <tr><td class="muted">Evaluation protocol</td><td>10 seeds × 5-fold StratifiedKFold, nested threshold selection</td></tr>
+          <tr><td class="muted">Final model</td><td>GaussianNaiveBayes(power=True) fitted on full X, y</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="footer" id="mainFooter">WEGHA CCS · NOTEBOOK-LINKED PROTOTYPE · NOT FOR CLINICAL DECISION-MAKING</div>
+</main>
+</div></div>
+
+<div class="modalback" id="lightbox" aria-hidden="true">
+  <div class="lightbox-card">
+    <div class="modalhead"><h3 id="lightboxTitle">Figure</h3><button class="iconbtn" id="closeLightbox" type="button" aria-label="Close">✕</button></div>
+    <img id="lightboxImg" src="" alt="">
+    <p class="psub" id="lightboxCaption"></p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
