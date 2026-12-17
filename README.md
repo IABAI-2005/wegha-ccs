@@ -21,11 +21,14 @@ The sidebar **Download notebook** button downloads `assets/wegha_ccs_notebook.ip
 
 ## Team report & presentation
 
+- **Interactive presentation (32 slides · 10 member profiles):** https://iabai-2005.github.io/wegha-ccs/docs/presentation/
 - **Project report (web):** https://iabai-2005.github.io/wegha-ccs/docs/team-report.html
 - **Project report (PDF, 13 pages):** https://iabai-2005.github.io/wegha-ccs/docs/WEGHA_CCS_Team_Report.pdf
-- **Web presentation (13 slides):** https://iabai-2005.github.io/wegha-ccs/docs/presentation.html
+- **Classic web presentation (13 slides):** https://iabai-2005.github.io/wegha-ccs/docs/presentation.html
 
-The report documents the dataset, EDA, methodology, evaluation, calibration & cost analysis, benchmarking, case 385, the digital product, and the work split across the 9 team members (team leader: Ismail Ahmed). The presentation navigates with arrow keys / space / on-screen buttons, supports `#slide=N`, and works offline.
+The report documents the dataset, EDA, methodology, evaluation, calibration & cost analysis, benchmarking, case 385, the digital product, and the work split across the team (team leader: Ismail Ahmed).
+
+The 32-slide deck mirrors the workspace look (dark glass UI, ambient canvas, 3D transitions) and adds interactive explorers: Cohen's d, case-385 evidence, the confusion matrix per decision rule, the cost-sensitive selector, and a live simulator that replays the final NB + power model with the notebook's exact equations (case 385 → P(malignant) = 0.564). It also includes screenshot/figure lightboxes and clickable profiles for all 10 team members. Navigate with `←` / `→` / `Space` / `PgUp` / `PgDn` or swipe; open `#17` directly; `O` for the slide grid, `N` for Arabic speaker notes, `?` for shortcuts, `F` for fullscreen, `Esc` to close overlays. Fonts are bundled locally, so it works offline.
 
 ## Run locally
 
@@ -48,7 +51,15 @@ wegha ccs/
 └── docs/
     ├── team-report.html         # team report (print-ready A4)
     ├── WEGHA_CCS_Team_Report.pdf
-    └── presentation.html        # 13-slide web presentation
+    ├── presentation.html        # classic 13-slide web presentation
+    ├── assets/
+    │   ├── team/                # 10 member portraits
+    │   └── shots/               # 8 workspace screenshots for the deck
+    └── presentation/            # interactive 32-slide deck (offline, local fonts)
+        ├── index.html
+        ├── presentation.css
+        ├── presentation.js
+        └── fonts/               # Cairo + Plus Jakarta Sans + JetBrains Mono (woff2)
 ```
 
 ## Notes
